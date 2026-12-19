@@ -1,6 +1,6 @@
 # 🧭 AI 부수익 루트 1분 진단 (`projects/ai-income-finder`)
 
-육아맘·주부·직장인·비전공 초보자가 **인스타·얼굴 노출 없이** 검색·마켓플레이스로 시작할 수 있는 AI 부수익 루트를
+직장인·N잡러·프리랜서·육아맘·비전공 초보자가 **인스타·얼굴 노출 없이** 검색·마켓플레이스로 시작할 수 있는 AI 부수익 루트를
 **6문항 · 1분** 만에 진단해 주는 무료 정적 웹툴입니다.
 
 - 100% 정적 HTML/CSS/JS — 외부 LLM API·서버·회원가입·외부 폰트 호출 없음 (피클 한도 소모 0)
@@ -54,7 +54,7 @@ projects/ai-income-finder/
 | `quiet_file` | 01 | 조용한 디지털 파일 제작자 | PDF 가이드·체크리스트 / 크티·크몽 | 테라코타 |
 | `global_niche` | 02 | 얼굴 없는 글로벌 틈새 셀러 | 가이드·스티커·디지털 굿즈 / Etsy·Gumroad·BOOTH | 세이지 |
 | `micro_webtool` | 03 | 검색 유입형 마이크로 웹툴 메이커 | 무료 웹툴 + 후원/구독·프리미엄 전환 | 블루 |
-| `automation_sheet` | 04 | 생활밀착 자동화 시트·템플릿 크리에이터 | 가계부·육아·셀러 관리 시트 / 크티·크몽·와디즈 | 골드 |
+| `automation_sheet` | 04 | 생활밀착 자동화 시트·템플릿 크리에이터 | 가계부·일정 관리·업무/셀러 자동화 시트 / 크티·크몽·와디즈 | 골드 |
 | `digital_stationery` | 05 | 디지털 문구·플래너 디자이너 | 굿노트 속지·한 줄 일기·습관 트래커 / 크티·Etsy·BOOTH | 플럼 |
 
 각 결과 화면에 포함되는 것:
@@ -128,9 +128,12 @@ window.AI_INCOME_FINDER_CONFIG = {
 - `config.js`의 `siteUrl`과 `index.html`의 `canonical`·`og:url`은 `https://koreansumilim.github.io/ai-income-finder/`, `og:image`·`twitter:image`는 `https://koreansumilim.github.io/ai-income-finder/previews/og.png`로 설정되어 있습니다.
 - 쿠팡 파트너스 배너: 쿠팡 파트너스 사이트 목록에 배포 주소 등록·추천 링크 수신 후 `config.js`의 `coupangBanner.url`에 파트너스 링크를 넣고 `enabled: true`로 설정해 두었습니다(현재 적용: `https://link.coupang.com/a/jB6jzQKUcS`). 결과 화면 하단에 배너와 필수 안내 문구(「이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.」)가 함께 표시됩니다. `url`이 비어 있거나 `http(s)://`가 아니면 `enabled: true`여도 표시되지 않습니다.
 
-- `<title>` 48자, `meta description` 149자, `meta keywords`, Open Graph 5종, Twitter `summary_large_image`,
+- `<title>` 47자(`직장인·N잡러·육아맘도 얼굴 없이 시작하는 AI 부업`), `meta description` 162자, `meta keywords`, Open Graph 5종, Twitter `summary_large_image`,
   JSON-LD `FAQPage` 8문항(화면 FAQ와 1:1 일치)이 들어가 있습니다.
-- FAQ 키워드: 육아하면서 하루 1시간 / 인스타·얼굴 공개 / 비전공자·코딩 / 정말 수익이 나나요 /
+- 결과 유형 5개의 예시·추천 이유·로드맵·키트 카드 items는 특정 대상(육아맘) 전용 표현 없이 **직장인·프리랜서·N잡러·육아맘 누구나** 읽히도록 범용 문구를 씁니다.
+- 키트 카드 `kit.items`는 실제 크티 올인원 스타터 키트(130780) 구성과 일치합니다: `실전 실행 가이드 PDF 34쪽` · `복붙용 AI 프롬프트 30선` · `마켓 세팅 체크리스트 78항목` · `5가지 루트 4주 로드맵`.
+- `<meta name="google-site-verification" content="mgAqCzNkf-Hafx-MFRhesnmiX5JUXHTx2pTtI01GIb0" />`(Search Console 소유권 확인)를 `<head>`에 보존합니다.
+- FAQ 키워드: 본업·육아와 병행하며 하루 1시간 / 인스타·얼굴 공개 / 비전공자·코딩 / 정말 수익이 나나요 /
   스마트폰만 / 크티·크몽·Etsy·BOOTH / 사업자·세금 / 실행 스타터 키트.
 - GitHub Pages로 배포할 때는 이 폴더를 저장소 루트에 두고 Pages 소스(`main` / root)로 지정하면 됩니다(`.nojekyll` 포함, 상대경로만 사용).
 
@@ -144,7 +147,7 @@ python3 tests/verify.py
 - 로컬 HTTP 서버를 임의 포트로 띄우고 **Playwright headless Chromium**으로 검사합니다.
 - 결과는 콘솔과 `tests/report.json`에 기록, 실패가 있으면 종료 코드 1.
 - 작업 환경에 번들된 Chromium 라이브러리(`/workspace/.local/chromium-deps/...`)가 있으면 스크립트가 자동으로 `LD_LIBRARY_PATH`에 추가합니다.
-- 검사 항목(총 73개):
+- 검사 항목(총 78개):
   - 정적/SEO: title·description·keywords·OG 5종·Twitter·canonical·JSON-LD FAQ 8문항·h1·유형 카드 5개·CTA
   - 데스크톱 1280: 랜딩/결과 가로 스크롤 0, 히어로 2단, 유형 카드 5열, 로드맵 4열
   - 퀴즈: 진행률(17%→33%…), 이전/다음, 선택 유지, '처음부터' 초기화
@@ -160,7 +163,8 @@ python3 tests/verify.py
   - `previews/og.png`(1200×630) 자동 생성 + 대표 스크린샷 존재 확인
 
 ### 최근 검증 결과 (2026-12-20 KST)
-- **73 / 73 통과 · 실패 0건** (`tests/report.json`) — 2026-12-20 키트·쿠팡 배너 연결 후 재검증
+- **78 / 78 통과 · 실패 0건** (`tests/report.json`) — 2026-12-20 범용 타깃 문구 다듬기 후 재검증
+- 새 검증: title/description/og:description/section-sub의 `직장인·N잡러·육아맘·비전공자` 순서, FAQ #1 새 제목·답변(직장인 퇴근 후·육아 낮잠), google-site-verification 태그 보존, 5개 유형 문구 범용화(육아 표현 0), 키트 카드 items 4종 일치
 - 486 조합 분포: quiet_file 109 / global_niche 83 / micro_webtool 98 / automation_sheet 64 / digital_stationery 132
 - 콘솔 에러 0, 페이지 예외 0, 외부 요청 0
 - 모바일 390px: 랜딩/퀴즈/결과 모두 `scrollWidth = 390` (가로 스크롤 0)

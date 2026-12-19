@@ -69,6 +69,9 @@ TYPE_NAMES = {
     "automation_sheet": "생활밀착 자동화 시트·템플릿 크리에이터",
     "digital_stationery": "디지털 문구·플래너 디자이너",
 }
+# 크티 올인원 스타터 키트(130780) 실제 구성 — 5개 유형 키트 카드 items와 1:1 일치해야 함
+KIT_ITEMS = ["실전 실행 가이드 PDF 34쪽", "복붙용 AI 프롬프트 30선", "마켓 세팅 체크리스트 78항목", "5가지 루트 4주 로드맵"]
+EXPECTED_TITLE = "AI 부수익 루트 1분 진단 | 직장인·N잡러·육아맘도 얼굴 없이 시작하는 AI 부업"
 
 results = []   # [{id, name, ok, detail}]
 metrics = {}
@@ -196,6 +199,7 @@ def inspect_result(page):
                 reality: q('.reality-note p') ? q('.reality-note p').textContent.length : 0,
                 kitState: q('#kit-card') ? q('#kit-card').getAttribute('data-kit-state') : null,
                 kitItems: qa('.kit-items li').length,
+                kitItemTexts: qa('.kit-items li').map(x => x.textContent.replace('✓', '').trim()),
                 kitDisabledBtn: !!q('[data-kit-pending]'),
                 kitFallbackHref: q('.kit-fallback') ? q('.kit-fallback').href : '',
                 kitFallbackText: q('.kit-fallback') ? q('.kit-fallback').textContent.trim() : '',
@@ -342,7 +346,12 @@ def main():
                         h1Text: document.querySelector('h1') ? document.querySelector('h1').innerText.replace(/\\s+/g, ' ') : '',
                         faqDetails: document.querySelectorAll('.faq-item').length,
                         faqSummaries: Array.from(document.querySelectorAll('.faq-item summary')).map(x => x.textContent.trim()),
+                        faqAnswers: Array.from(document.querySelectorAll('.faq-item .faq-answer')).map(x => x.textContent.replace(/\\s+/g, ' ').trim()),
+                        faqLdAnswers: faqLd ? faqLd.mainEntity.map(x => (x.acceptedAnswer && x.acceptedAnswer.text) || '') : [],
+                        googleSiteVerification: m('meta[name="google-site-verification"]'),
+                        faqSectionSub: document.querySelector('.faq-section .section-sub') ? document.querySelector('.faq-section .section-sub').textContent.trim() : '',
                         typeCards: document.querySelectorAll('.type-card').length,
+                        typeCardTexts: Array.from(document.querySelectorAll('.type-card')).map(x => x.textContent.replace(/\\s+/g, ' ').trim()),
                         startButtons: document.querySelectorAll('[data-action="start"]').length,
                         resultHidden: document.querySelector('#result').hidden,
                         quizHidden: document.querySelector('#quiz').hidden,
@@ -353,9 +362,13 @@ def main():
             metrics["seo"] = seo
 
             check("seo.lang", "html lang=ko", seo["lang"] == "ko", seo["lang"])
-            check("seo.title", "title에 'AI 부수익' 검색 키워드 포함", "AI 부수익" in seo["title"] and len(seo["title"]) <= 80, f"{len(seo['title'])}자 · {seo['title']}")
-            check("seo.desc", "meta description 80자 이상 + 핵심 키워드", len(seo["desc"] or "") >= 80 and "AI 부수익" in seo["desc"], f"{len(seo['desc'] or '')}자")
-            check("seo.keywords", "meta keywords 에 육아맘·비전공자·크티·Etsy 포함", all(k in (seo["keywords"] or "") for k in ["AI 부수익", "육아맘", "비전공자", "크티", "Etsy"]))
+            check("seo.title", "title = 범용 타깃 새 문구(직장인·N잡러·육아맘 순서) · 80자 이하", seo["title"] == EXPECTED_TITLE and len(seo["title"]) <= 80, f"{len(seo['title'])}자 · {seo['title']}")
+            check("seo.desc", "meta description 80자 이상 + AI 부수익 + 직장인·N잡러·육아맘·비전공자 순서", len(seo["desc"] or "") >= 80 and "AI 부수익" in seo["desc"] and "직장인·N잡러·육아맘·비전공자" in seo["desc"], f"{len(seo['desc'] or '')}자")
+            check("seo.og_desc", "og:description 에 직장인·N잡러·육아맘·비전공자 순서 포함", "직장인·N잡러·육아맘·비전공자" in (seo["ogDesc"] or ""), seo["ogDesc"])
+            check("seo.keywords", "meta keywords 에 직장인·N잡러·육아맘·비전공자·크티·Etsy 포함", all(k in (seo["keywords"] or "") for k in ["AI 부수익", "직장인", "N잡러", "육아맘", "비전공자", "크티", "Etsy"]))
+            check("seo.google_verification", "google-site-verification 메타 태그 보존", seo["googleSiteVerification"] == "mgAqCzNkf-Hafx-MFRhesnmiX5JUXHTx2pTtI01GIb0", seo["googleSiteVerification"])
+            check("seo.faq_section_sub", "FAQ section-sub에 직장인·N잡러·육아맘·비전공자 순서 표현", "직장인·N잡러·육아맘·비전공자" in seo["faqSectionSub"], seo["faqSectionSub"])
+            check("seo.type_card_general", "유형 04 카드 = 범용 자동화 시트 문구(육아 표현 없음)", len(seo["typeCardTexts"]) > 3 and "가계부·일정 관리·업무/셀러 자동화 시트로 크티·와디즈에서 팔기" in seo["typeCardTexts"][3] and not any("육아" in t for t in seo["typeCardTexts"]), seo["typeCardTexts"][3][:90] if len(seo["typeCardTexts"]) > 3 else seo["typeCardTexts"])
             check("seo.og", "Open Graph 5종(og:title/description/image/type/locale)", all([seo["ogTitle"], seo["ogDesc"], seo["ogImage"], seo["ogType"] == "website", seo["ogLocale"] == "ko_KR"]), f"og:image={seo['ogImage']}")
             check("seo.twitter", "Twitter card summary_large_image", seo["twCard"] == "summary_large_image", seo["twCard"])
             check("seo.canonical", "canonical 링크 존재", seo["canonical"] is not None, str(seo["canonical"]))
@@ -363,8 +376,10 @@ def main():
                   seo["ogUrl"] == DEPLOY_URL and seo["ogImage"] == DEPLOY_URL + "previews/og.png" and seo["twImage"] == DEPLOY_URL + "previews/og.png" and seo["canonical"] == DEPLOY_URL,
                   f"og:url={seo['ogUrl']} og:image={seo['ogImage']} tw:image={seo['twImage']} canonical={seo['canonical']}")
             check("seo.faq_ld", "JSON-LD FAQPage 8문항 = 화면 FAQ 8개", seo["faqLdCount"] == 8 and seo["faqDetails"] == 8 and seo["faqLdNames"] == seo["faqSummaries"], f"LD {seo['faqLdCount']} / 화면 {seo['faqDetails']}")
-            check("seo.faq_keywords", "FAQ에 육아·하루 1시간 / 인스타·얼굴 / 비전공자·코딩 질문 포함",
-                  any("육아" in s and "1시간" in s for s in seo["faqSummaries"]) and
+            check("seo.faq_keywords", "FAQ #1 새 제목(본업·육아와 병행하며 하루 1시간) + 답변에 직장인 퇴근 후·육아 낮잠 예시 포함(화면·JSON-LD 모두) + 인스타·얼굴 / 비전공자·코딩 질문",
+                  seo["faqSummaries"][0] == "본업·육아와 병행하며 하루 1시간으로 가능한가요?" and
+                  "퇴근 후" in seo["faqAnswers"][0] and "낮잠" in seo["faqAnswers"][0] and
+                  "퇴근 후" in seo["faqLdAnswers"][0] and "낮잠" in seo["faqLdAnswers"][0] and
                   any("인스타" in s and "얼굴" in s for s in seo["faqSummaries"]) and
                   any("비전공자" in s and "코딩" in s for s in seo["faqSummaries"]))
             check("landing.h1", "h1 1개 · 핵심 문구", seo["h1"] == 1 and "AI로 부수입" in seo["h1Text"], seo["h1Text"][:60])
@@ -467,7 +482,8 @@ def main():
                     and info["tools"] >= 5
                     and info["mistakes"] >= 3
                     and info["reality"] >= 60
-                    and info["kitItems"] >= 4
+                    and info["kitItems"] == 4
+                    and info["kitItemTexts"] == KIT_ITEMS
                     and info["copyBtn"] and info["retakeBtn"]
                     and info["otherTypes"] == 4
                     and (type_id in page.url or TYPE_NAMES[type_id] in info["docTitle"])
@@ -557,7 +573,17 @@ def main():
                             kitName: d.kit.name,
                         };
                     });
-                    return {total, counts, schema, sample: combos.slice(0, 3)};
+                    const generalized = {};
+                    F.typeOrder.forEach(t => {
+                        const d = F.types[t];
+                        const txt = JSON.stringify(d);
+                        generalized[t] = {
+                            hasParenting: /육아/.test(txt),
+                            hasOldCounts: /프롬프트 (8종|6종|7종)|체크리스트 12항목|12항목/.test(txt),
+                            kitItems: d.kit.items,
+                        };
+                    });
+                    return {total, counts, schema, generalized, sample: combos.slice(0, 3)};
                 }"""
             )
             metrics["combinations"] = {"total": combo["total"], "counts": combo["counts"]}
@@ -567,6 +593,11 @@ def main():
             bad_schema = [t for t, s in combo["schema"].items() if not (s["why"] == 3 and s["weeks"] == 4 and all(n >= 3 for n in s["tasksPerWeek"]) and s["tools"] >= 5 and s["mistakes"] >= 3 and s["kitItems"] >= 4 and s["hasStats"] and s["hasReality"])]
             check("content.schema5", "5개 유형 콘텐츠 필수 항목(이유 3·4주 로드맵·도구 5+·실수 3+·키트 4+)", not bad_schema and len(combo["schema"]) == 5, bad_schema or "all ok")
             metrics["type_schema"] = combo["schema"]
+            gen = combo["generalized"]
+            check("content.generalized", "5개 유형 문구 범용화(육아 전용 표현 0) + 키트 items가 실제 크티 올인원 키트(130780) 구성 4종과 일치",
+                  all((not g["hasParenting"]) and (not g["hasOldCounts"]) and g["kitItems"] == KIT_ITEMS for g in gen.values()),
+                  {t: {"parenting": g["hasParenting"], "oldCounts": g["hasOldCounts"], "kit": g["kitItems"]} for t, g in gen.items()})
+            metrics["generalized"] = gen
 
             # 486개 조합 중 UI로 도달 불가한 유형이 없는지: 이미 5개 유형 UI 검증 완료
             # ================================================================

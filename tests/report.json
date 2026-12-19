@@ -1,0 +1,677 @@
+{
+  "project": "projects/ai-income-finder",
+  "started_at": "2026-12-20T00:25:02+09:00",
+  "finished_at": "2026-12-20T00:25:36+09:00",
+  "base_url": "http://127.0.0.1:56141/",
+  "summary": {
+    "total": 71,
+    "passed": 71,
+    "failed": 0
+  },
+  "checks": [
+    {
+      "id": "server.serves",
+      "name": "로컬 HTTP 서버가 index.html을 서빙",
+      "ok": true,
+      "detail": "http://127.0.0.1:56141/"
+    },
+    {
+      "id": "config.siteUrl",
+      "name": "config.js siteUrl = 배포 주소",
+      "ok": true,
+      "detail": "https://koreansumilim.github.io/ai-income-finder/"
+    },
+    {
+      "id": "config.coupang_default",
+      "name": "config.js coupangBanner 기본 비활성(enabled:false) + title/description/url/ctaLabel 필드",
+      "ok": true,
+      "detail": "enabled: false,     title: '이 루트에 필요한 준비물 한 번에 보기',     description: '쿠팡에서 함께 많이 찾는 도서·문구·준비물을 모아 두었어요.',     url: '',     ctaLabel: '쿠팡에서 보"
+    },
+    {
+      "id": "seo.lang",
+      "name": "html lang=ko",
+      "ok": true,
+      "detail": "ko"
+    },
+    {
+      "id": "seo.title",
+      "name": "title에 'AI 부수익' 검색 키워드 포함",
+      "ok": true,
+      "detail": "48자 · AI 부수익 루트 1분 진단 | 육아맘·직장인·비전공자도 얼굴 없이 시작하는 AI 부업"
+    },
+    {
+      "id": "seo.desc",
+      "name": "meta description 80자 이상 + 핵심 키워드",
+      "ok": true,
+      "detail": "149자"
+    },
+    {
+      "id": "seo.keywords",
+      "name": "meta keywords 에 육아맘·비전공자·크티·Etsy 포함",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "seo.og",
+      "name": "Open Graph 5종(og:title/description/image/type/locale)",
+      "ok": true,
+      "detail": "og:image=https://koreansumilim.github.io/ai-income-finder/previews/og.png"
+    },
+    {
+      "id": "seo.twitter",
+      "name": "Twitter card summary_large_image",
+      "ok": true,
+      "detail": "summary_large_image"
+    },
+    {
+      "id": "seo.canonical",
+      "name": "canonical 링크 존재",
+      "ok": true,
+      "detail": "https://koreansumilim.github.io/ai-income-finder/"
+    },
+    {
+      "id": "seo.absolute_urls",
+      "name": "og:url · og:image · twitter:image · canonical = 배포 절대 URL",
+      "ok": true,
+      "detail": "og:url=https://koreansumilim.github.io/ai-income-finder/ og:image=https://koreansumilim.github.io/ai-income-finder/previews/og.png tw:image=https://koreansumilim.github.io/ai-income-finder/previews/og.png canonical=https://koreansumilim.github.io/ai-income-finder/"
+    },
+    {
+      "id": "seo.faq_ld",
+      "name": "JSON-LD FAQPage 8문항 = 화면 FAQ 8개",
+      "ok": true,
+      "detail": "LD 8 / 화면 8"
+    },
+    {
+      "id": "seo.faq_keywords",
+      "name": "FAQ에 육아·하루 1시간 / 인스타·얼굴 / 비전공자·코딩 질문 포함",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "landing.h1",
+      "name": "h1 1개 · 핵심 문구",
+      "ok": true,
+      "detail": "AI로 부수입 벌고 싶은데, 뭐부터 해야 할지 모르겠다면"
+    },
+    {
+      "id": "landing.types5",
+      "name": "5가지 루트 카드 5개",
+      "ok": true,
+      "detail": "5"
+    },
+    {
+      "id": "landing.cta",
+      "name": "진단 시작 버튼 4개 이상(헤더/히어로/유형/하단)",
+      "ok": true,
+      "detail": "4"
+    },
+    {
+      "id": "landing.initial_hidden",
+      "name": "첫 화면에서 퀴즈·결과 숨김",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "layout.desktop_1280_landing",
+      "name": "데스크톱 1280 랜딩 가로 스크롤 0",
+      "ok": true,
+      "detail": "scrollWidth=1280/1280"
+    },
+    {
+      "id": "layout.desktop_hero_2col",
+      "name": "히어로 2단(좌 텍스트 · 우 미리보기 카드)",
+      "ok": true,
+      "detail": "{'copyRight': 659, 'visualLeft': 707, 'typeRows': 1, 'typeCount': 5}"
+    },
+    {
+      "id": "layout.desktop_typegrid",
+      "name": "유형 카드 5개가 한 줄(1280)로 배치",
+      "ok": true,
+      "detail": "{'copyRight': 659, 'visualLeft': 707, 'typeRows': 1, 'typeCount': 5}"
+    },
+    {
+      "id": "landing.faq_toggle",
+      "name": "FAQ <details> 접기/펼치기 동작",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "quiz.start",
+      "name": "진단 시작 → 1/6 질문 표시, 이전·다음 비활성, 진행률 17%",
+      "ok": true,
+      "detail": "{'counter': 'Q1/6', 'title': '하루에 AI 부수익에 쓸 수 있는 시간은?', 'options': 3, 'prevDisabled': True, 'nextDisabled': True, 'barWidth': 126.8125, 'barAria': '17', 'quizHidden': False, 'landingHidden': True}"
+    },
+    {
+      "id": "quiz.select",
+      "name": "옵션 선택 시 aria-checked=true · 다음 버튼 활성",
+      "ok": true,
+      "detail": "{'checked': 'true', 'nextDisabled': False, 'cls': 'option is-selected'}"
+    },
+    {
+      "id": "quiz.next_progress",
+      "name": "다음 질문(Q2/6) · 진행률 33% · 이전 활성",
+      "ok": true,
+      "detail": "{'counter': 'Q2/6', 'title': '작업할 때 가장 편한 스타일은?', 'prevDisabled': False, 'barAria': '33'}"
+    },
+    {
+      "id": "quiz.prev_keeps",
+      "name": "이전 버튼 → Q1로 돌아가도 선택 유지",
+      "ok": true,
+      "detail": "{'checked': 'true', 'nextDisabled': False}"
+    },
+    {
+      "id": "quiz.restart_mini",
+      "name": "퀴즈 중 '처음부터' → 답변 초기화",
+      "ok": true,
+      "detail": "{'counter': 'Q1/6', 'selected': 0, 'nextDisabled': True}"
+    },
+    {
+      "id": "result.quiet_file",
+      "name": "[quiet_file] 퀴즈→결과: 조용한 디지털 파일 제작자 (로드맵 4주·도구·실수·키트·공유)",
+      "ok": true,
+      "detail": "weeks=4 tasks=[4, 4, 4, 4] tools=6 mistakes=4 kit=pending url=r=quiet_file&a=t60-write-pc-hidden-kr-file"
+    },
+    {
+      "id": "result.quiet_file.url",
+      "name": "[quiet_file] 결과 URL에 r·a 파라미터 기록",
+      "ok": true,
+      "detail": "http://127.0.0.1:56141/?r=quiet_file&a=t60-write-pc-hidden-kr-file"
+    },
+    {
+      "id": "layout.desktop_1280_result",
+      "name": "데스크톱 1280 결과 가로 스크롤 0",
+      "ok": true,
+      "detail": "scrollWidth=1280/1280"
+    },
+    {
+      "id": "layout.desktop_roadmap_4col",
+      "name": "로드맵 4주 카드가 한 줄(4열)로 배치",
+      "ok": true,
+      "detail": "[1242, 1242, 1242, 1242]"
+    },
+    {
+      "id": "share.quiet_file.copy",
+      "name": "[quiet_file] 공유 링크 복사 → 클립보드에 현재 결과 URL",
+      "ok": true,
+      "detail": "clipboard=http://127.0.0.1:56141/?r=quiet_file&a=t60-write-pc-hidden-kr-file"
+    },
+    {
+      "id": "share.quiet_file.reopen",
+      "name": "[quiet_file] 복사한 링크로 새 탭 진입 시 같은 결과·답변 복원",
+      "ok": true,
+      "detail": "type=quiet_file title=조용한 디지털 파일 제작자"
+    },
+    {
+      "id": "share.quiet_file.retake",
+      "name": "[quiet_file] 결과 화면 '다시 테스트하기' → Q1 초기화·URL 정리",
+      "ok": true,
+      "detail": "{'counter': 'Q1/6', 'selected': 0, 'search': ''}"
+    },
+    {
+      "id": "result.global_niche",
+      "name": "[global_niche] 퀴즈→결과: 얼굴 없는 글로벌 틈새 셀러 (로드맵 4주·도구·실수·키트·공유)",
+      "ok": true,
+      "detail": "weeks=4 tasks=[4, 4, 4, 4] tools=6 mistakes=4 kit=pending url=r=global_niche&a=t120-write-pc-any-global-file"
+    },
+    {
+      "id": "result.global_niche.url",
+      "name": "[global_niche] 결과 URL에 r·a 파라미터 기록",
+      "ok": true,
+      "detail": "http://127.0.0.1:56141/?r=global_niche&a=t120-write-pc-any-global-file"
+    },
+    {
+      "id": "result.micro_webtool",
+      "name": "[micro_webtool] 퀴즈→결과: 검색 유입형 마이크로 웹툴 메이커 (로드맵 4주·도구·실수·키트·공유)",
+      "ok": true,
+      "detail": "weeks=4 tasks=[4, 4, 4, 4] tools=6 mistakes=4 kit=pending url=r=micro_webtool&a=t60-system-pc-blog-global-tool"
+    },
+    {
+      "id": "result.micro_webtool.url",
+      "name": "[micro_webtool] 결과 URL에 r·a 파라미터 기록",
+      "ok": true,
+      "detail": "http://127.0.0.1:56141/?r=micro_webtool&a=t60-system-pc-blog-global-tool"
+    },
+    {
+      "id": "share.micro_webtool.copy",
+      "name": "[micro_webtool] 공유 링크 복사 → 클립보드에 현재 결과 URL",
+      "ok": true,
+      "detail": "clipboard=http://127.0.0.1:56141/?r=micro_webtool&a=t60-system-pc-blog-global-tool"
+    },
+    {
+      "id": "share.micro_webtool.reopen",
+      "name": "[micro_webtool] 복사한 링크로 새 탭 진입 시 같은 결과·답변 복원",
+      "ok": true,
+      "detail": "type=micro_webtool title=검색 유입형 마이크로 웹툴 메이커"
+    },
+    {
+      "id": "share.micro_webtool.retake",
+      "name": "[micro_webtool] 결과 화면 '다시 테스트하기' → Q1 초기화·URL 정리",
+      "ok": true,
+      "detail": "{'counter': 'Q1/6', 'selected': 0, 'search': ''}"
+    },
+    {
+      "id": "result.automation_sheet",
+      "name": "[automation_sheet] 퀴즈→결과: 생활밀착 자동화 시트·템플릿 크리에이터 (로드맵 4주·도구·실수·키트·공유)",
+      "ok": true,
+      "detail": "weeks=4 tasks=[4, 4, 4, 4] tools=6 mistakes=4 kit=pending url=r=automation_sheet&a=t60-system-pc-hidden-kr-sheet"
+    },
+    {
+      "id": "result.automation_sheet.url",
+      "name": "[automation_sheet] 결과 URL에 r·a 파라미터 기록",
+      "ok": true,
+      "detail": "http://127.0.0.1:56141/?r=automation_sheet&a=t60-system-pc-hidden-kr-sheet"
+    },
+    {
+      "id": "result.digital_stationery",
+      "name": "[digital_stationery] 퀴즈→결과: 디지털 문구·플래너 디자이너 (로드맵 4주·도구·실수·키트·공유)",
+      "ok": true,
+      "detail": "weeks=4 tasks=[4, 4, 4, 4] tools=6 mistakes=4 kit=pending url=r=digital_stationery&a=t60-design-pc-hidden-kr-sheet"
+    },
+    {
+      "id": "result.digital_stationery.url",
+      "name": "[digital_stationery] 결과 URL에 r·a 파라미터 기록",
+      "ok": true,
+      "detail": "http://127.0.0.1:56141/?r=digital_stationery&a=t60-design-pc-hidden-kr-sheet"
+    },
+    {
+      "id": "nav.types_from_result",
+      "name": "결과 화면에서 헤더 '5가지 루트' 클릭 → 랜딩 유형 섹션으로 이동",
+      "ok": true,
+      "detail": "{'view': 'landing', 'typesHidden': False, 'resultHidden': True, 'top': 84, 'search': ''}"
+    },
+    {
+      "id": "scoring.486",
+      "name": "전체 486개 답변 조합 계산",
+      "ok": true,
+      "detail": "486"
+    },
+    {
+      "id": "scoring.reachable5",
+      "name": "5가지 결과 유형 모두 도달 가능(최소 1개 조합 이상)",
+      "ok": true,
+      "detail": "{'quiet_file': 109, 'global_niche': 83, 'micro_webtool': 98, 'automation_sheet': 64, 'digital_stationery': 132}"
+    },
+    {
+      "id": "scoring.balance",
+      "name": "유형별 분포가 한쪽으로 쏠리지 않음(각 유형 10% 이상)",
+      "ok": true,
+      "detail": "{'quiet_file': 109, 'global_niche': 83, 'micro_webtool': 98, 'automation_sheet': 64, 'digital_stationery': 132}"
+    },
+    {
+      "id": "content.schema5",
+      "name": "5개 유형 콘텐츠 필수 항목(이유 3·4주 로드맵·도구 5+·실수 3+·키트 4+)",
+      "ok": true,
+      "detail": "all ok"
+    },
+    {
+      "id": "kit.active",
+      "name": "config.js에 kitLinks URL을 넣으면 구매 버튼 활성(가격 12,900원·새 탭)",
+      "ok": true,
+      "detail": "state=active href=https://ctee.kr/item/store/999001 price=12,900원"
+    },
+    {
+      "id": "kit.active_others_pending",
+      "name": "URL이 비어 있는 다른 유형은 '준비 중' + KJI 출판 플레이스 링크",
+      "ok": true,
+      "detail": "state=pending fallback=https://ctee.kr/place/kjibooks"
+    },
+    {
+      "id": "kit.coming_soon_toggle",
+      "name": "kitComingSoon:true 토글 시 연결 URL이 있어도 전체 '준비 중'",
+      "ok": true,
+      "detail": "pending"
+    },
+    {
+      "id": "coupang.default_hidden",
+      "name": "기본 설정(enabled:false)에서는 결과 화면에 쿠팡 배너 없음",
+      "ok": true,
+      "detail": "None"
+    },
+    {
+      "id": "coupang.disabled_with_url",
+      "name": "enabled:false이면 url이 있어도 배너 없음",
+      "ok": true,
+      "detail": "None"
+    },
+    {
+      "id": "coupang.empty_url_hidden",
+      "name": "enabled:true지만 url이 비어 있으면 배너 없음",
+      "ok": true,
+      "detail": "None"
+    },
+    {
+      "id": "coupang.active_render",
+      "name": "coupangBanner.enabled:true + url → 결과 하단 배너 + 필수 안내 문구 렌더링",
+      "ok": true,
+      "detail": "{'state': 'active', 'title': '준비물 모음', 'desc': '쿠팡에서 많이 찾는 아이템', 'disclosure': '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.', 'ctaHref': 'https://link.coupang.com/a/test123', 'ctaText': '쿠팡에서 보기 ↗', 'ctaTarget': '_blank', 'ctaRel': 'noopener sponsored nofollow', 'isLast': True, 'height': 174}"
+    },
+    {
+      "id": "coupang.desktop_no_overflow",
+      "name": "쿠팡 배너 표시 상태 데스크톱 1280 가로 스크롤 0",
+      "ok": true,
+      "detail": "scrollWidth=1280"
+    },
+    {
+      "id": "kit.default_pending5",
+      "name": "기본 설정: 5개 유형 모두 '준비 중' + 폴백 https://ctee.kr/place/kjibooks + 12,900원 표기",
+      "ok": true,
+      "detail": "{'quiet_file': {'state': 'pending', 'fallback': 'https://ctee.kr/place/kjibooks', 'price': '12,900원', 'pendingBtn': True}, 'global_niche': {'state': 'pending', 'fallback': 'https://ctee.kr/place/kjibooks', 'price': '12,900원', 'pendingBtn': True}, 'micro_webtool': {'state': 'pending', 'fallback': 'https://ctee.kr/place/kjibooks', 'price': '12,900원', 'pendingBtn': True}, 'automation_sheet': {'state': 'pending', 'fallback': 'https://ctee.kr/place/kjibooks', 'price': '12,900원', 'pendingBtn': True}, 'digital_stationery': {'state': 'pending', 'fallback': 'https://ctee.kr/place/kjibooks', 'price': '12,900원', 'pendingBtn': True}}"
+    },
+    {
+      "id": "coupang.mobile390",
+      "name": "모바일 390에서 쿠팡 배너 표시 시 가로 스크롤 0 · 안내 문구 표시",
+      "ok": true,
+      "detail": "scrollWidth=390 offenders=[]"
+    },
+    {
+      "id": "layout.mobile390_landing",
+      "name": "모바일 390 랜딩 가로 스크롤 0",
+      "ok": true,
+      "detail": "scrollWidth=390/390 offenders=[]"
+    },
+    {
+      "id": "mobile.cta_fullwidth",
+      "name": "모바일 히어로 CTA가 화면 폭에 맞게 꽉 차게 표시",
+      "ok": true,
+      "detail": "{'w': 358, 'h': 56, 'full': True}"
+    },
+    {
+      "id": "layout.mobile390_quiz",
+      "name": "모바일 390 전 문항 가로 스크롤 0 · 옵션 터치 높이 44px 이상",
+      "ok": true,
+      "detail": "6/6 ok"
+    },
+    {
+      "id": "layout.mobile390_result",
+      "name": "모바일 390 결과 화면 가로 스크롤 0",
+      "ok": true,
+      "detail": "scrollWidth=390/390 offenders=[]"
+    },
+    {
+      "id": "layout.mobile390_result_fit",
+      "name": "모바일 결과 카드·키트 카드가 390px 안에 들어옴 · 공유 버튼 48px 이상",
+      "ok": true,
+      "detail": "{'shellLeft': 16, 'shellRight': 374, 'kitLeft': 16, 'kitRight': 374, 'shareBtnHeights': [48, 48], 'wide': [], 'weeks': 4}"
+    },
+    {
+      "id": "mobile.retake",
+      "name": "모바일 결과 '다시 테스트하기' → Q1 초기화",
+      "ok": true,
+      "detail": "{'counter': 'Q1/6', 'selected': 0}"
+    },
+    {
+      "id": "seo.og_image_file",
+      "name": "previews/og.png (1200×630) 실제 생성",
+      "ok": true,
+      "detail": "300525 bytes"
+    },
+    {
+      "id": "previews.files",
+      "name": "대표 스크린샷 3장(landing·quiz·result)+모바일·OG 저장",
+      "ok": true,
+      "detail": "{'landing.png': 337418, 'quiz.png': 138363, 'result.png': 302421, 'og.png': 300525, 'landing_mobile.png': 422455, 'result_mobile.png': 418525}"
+    },
+    {
+      "id": "console.errors0",
+      "name": "전체 테스트 세션 콘솔 에러 0건",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "id": "console.pageerrors0",
+      "name": "전체 테스트 세션 페이지 에러(예외) 0건",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "id": "network.external0",
+      "name": "외부 서비스·LLM API 요청 0건 (100% 로컬 정적)",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "id": "network.failed0",
+      "name": "로컬 리소스 로드 실패 0건",
+      "ok": true,
+      "detail": "0"
+    }
+  ],
+  "metrics": {
+    "seo": {
+      "lang": "ko",
+      "title": "AI 부수익 루트 1분 진단 | 육아맘·직장인·비전공자도 얼굴 없이 시작하는 AI 부업",
+      "desc": "하루 30분~2시간, 성향, 노출 부담, 판매 시장까지 6문항으로 내 상황에 맞는 AI 부수익 루트를 1분 만에 진단합니다. 인스타·얼굴 공개 없이 크티·크몽·Etsy·BOOTH·검색형 웹툴로 시작하는 현실적인 4주 로드맵과 무료 도구, 피해야 할 실수를 정리했어요.",
+      "keywords": "AI 부수익, AI 부업, 육아맘 부업, 직장인 부업, 주부 부업, 재택 부업, 비전공자 부업, 얼굴 공개 없는 부업, 인스타 없이 부업, 디지털 파일 판매, PDF 판매, 크티, 크몽, Etsy, BOOTH, 굿노트 속지, 구글 시트 템플릿, 마이크로 웹툴",
+      "ogTitle": "AI 부수익 루트 1분 진단 — 내 상황에 맞는 부업 루트 찾기",
+      "ogDesc": "6문항, 1분이면 끝. 육아맘·직장인·비전공자도 얼굴·인스타 없이 시작하는 AI 부수익 루트와 4주 실행 로드맵을 무료로 진단해 보세요.",
+      "ogImage": "https://koreansumilim.github.io/ai-income-finder/previews/og.png",
+      "ogUrl": "https://koreansumilim.github.io/ai-income-finder/",
+      "twImage": "https://koreansumilim.github.io/ai-income-finder/previews/og.png",
+      "ogType": "website",
+      "ogLocale": "ko_KR",
+      "twCard": "summary_large_image",
+      "canonical": "https://koreansumilim.github.io/ai-income-finder/",
+      "viewport": "width=device-width, initial-scale=1, viewport-fit=cover",
+      "faqLdCount": 8,
+      "faqLdNames": [
+        "육아하면서 하루 1시간으로 가능한가요?",
+        "인스타·얼굴 공개 안 해도 되나요?",
+        "비전공자·코딩 몰라도 할 수 있나요?",
+        "AI로 돈 버는 부업, 정말 수익이 나나요?",
+        "스마트폰만 있어도 되나요?",
+        "크티·크몽·Etsy·BOOTH 중 어디서 시작해야 하나요?",
+        "사업자등록이나 세금 신고는 어떻게 하나요?",
+        "결과 화면의 ‘실행 스타터 키트’는 뭔가요?"
+      ],
+      "h1": 1,
+      "h1Text": "AI로 부수입 벌고 싶은데, 뭐부터 해야 할지 모르겠다면",
+      "faqDetails": 8,
+      "faqSummaries": [
+        "육아하면서 하루 1시간으로 가능한가요?",
+        "인스타·얼굴 공개 안 해도 되나요?",
+        "비전공자·코딩 몰라도 할 수 있나요?",
+        "AI로 돈 버는 부업, 정말 수익이 나나요?",
+        "스마트폰만 있어도 되나요?",
+        "크티·크몽·Etsy·BOOTH 중 어디서 시작해야 하나요?",
+        "사업자등록이나 세금 신고는 어떻게 하나요?",
+        "결과 화면의 ‘실행 스타터 키트’는 뭔가요?"
+      ],
+      "typeCards": 5,
+      "startButtons": 4,
+      "resultHidden": true,
+      "quizHidden": true,
+      "ogImageExists": null
+    },
+    "desktop_landing_overflow": {
+      "docScrollWidth": 1280,
+      "bodyScrollWidth": 1280,
+      "innerWidth": 1280,
+      "offenders": []
+    },
+    "desktop_result_overflow": {
+      "docScrollWidth": 1280,
+      "bodyScrollWidth": 1280,
+      "innerWidth": 1280,
+      "offenders": []
+    },
+    "archetype_results": {
+      "quiet_file": {
+        "reached": "quiet_file",
+        "url": "http://127.0.0.1:56141/?r=quiet_file&a=t60-write-pc-hidden-kr-file",
+        "title": "조용한 디지털 파일 제작자"
+      },
+      "global_niche": {
+        "reached": "global_niche",
+        "url": "http://127.0.0.1:56141/?r=global_niche&a=t120-write-pc-any-global-file",
+        "title": "얼굴 없는 글로벌 틈새 셀러"
+      },
+      "micro_webtool": {
+        "reached": "micro_webtool",
+        "url": "http://127.0.0.1:56141/?r=micro_webtool&a=t60-system-pc-blog-global-tool",
+        "title": "검색 유입형 마이크로 웹툴 메이커"
+      },
+      "automation_sheet": {
+        "reached": "automation_sheet",
+        "url": "http://127.0.0.1:56141/?r=automation_sheet&a=t60-system-pc-hidden-kr-sheet",
+        "title": "생활밀착 자동화 시트·템플릿 크리에이터"
+      },
+      "digital_stationery": {
+        "reached": "digital_stationery",
+        "url": "http://127.0.0.1:56141/?r=digital_stationery&a=t60-design-pc-hidden-kr-sheet",
+        "title": "디지털 문구·플래너 디자이너"
+      }
+    },
+    "combinations": {
+      "total": 486,
+      "counts": {
+        "quiet_file": 109,
+        "global_niche": 83,
+        "micro_webtool": 98,
+        "automation_sheet": 64,
+        "digital_stationery": 132
+      }
+    },
+    "type_schema": {
+      "quiet_file": {
+        "name": "조용한 디지털 파일 제작자",
+        "why": 3,
+        "weeks": 4,
+        "tasksPerWeek": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "tools": 6,
+        "mistakes": 4,
+        "kitItems": 4,
+        "hasStats": true,
+        "hasReality": true,
+        "kitName": "PDF 첫 상품 실행 스타터 키트"
+      },
+      "global_niche": {
+        "name": "얼굴 없는 글로벌 틈새 셀러",
+        "why": 3,
+        "weeks": 4,
+        "tasksPerWeek": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "tools": 6,
+        "mistakes": 4,
+        "kitItems": 4,
+        "hasStats": true,
+        "hasReality": true,
+        "kitName": "글로벌 첫 판매 실행 스타터 키트"
+      },
+      "micro_webtool": {
+        "name": "검색 유입형 마이크로 웹툴 메이커",
+        "why": 3,
+        "weeks": 4,
+        "tasksPerWeek": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "tools": 6,
+        "mistakes": 4,
+        "kitItems": 4,
+        "hasStats": true,
+        "hasReality": true,
+        "kitName": "마이크로 웹툴 실행 스타터 키트"
+      },
+      "automation_sheet": {
+        "name": "생활밀착 자동화 시트·템플릿 크리에이터",
+        "why": 3,
+        "weeks": 4,
+        "tasksPerWeek": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "tools": 6,
+        "mistakes": 4,
+        "kitItems": 4,
+        "hasStats": true,
+        "hasReality": true,
+        "kitName": "자동화 시트 실행 스타터 키트"
+      },
+      "digital_stationery": {
+        "name": "디지털 문구·플래너 디자이너",
+        "why": 3,
+        "weeks": 4,
+        "tasksPerWeek": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "tools": 6,
+        "mistakes": 4,
+        "kitItems": 4,
+        "hasStats": true,
+        "hasReality": true,
+        "kitName": "디지털 문구 첫 판매 실행 스타터 키트"
+      }
+    },
+    "default_kit_states": {
+      "quiet_file": {
+        "state": "pending",
+        "fallback": "https://ctee.kr/place/kjibooks",
+        "price": "12,900원",
+        "pendingBtn": true
+      },
+      "global_niche": {
+        "state": "pending",
+        "fallback": "https://ctee.kr/place/kjibooks",
+        "price": "12,900원",
+        "pendingBtn": true
+      },
+      "micro_webtool": {
+        "state": "pending",
+        "fallback": "https://ctee.kr/place/kjibooks",
+        "price": "12,900원",
+        "pendingBtn": true
+      },
+      "automation_sheet": {
+        "state": "pending",
+        "fallback": "https://ctee.kr/place/kjibooks",
+        "price": "12,900원",
+        "pendingBtn": true
+      },
+      "digital_stationery": {
+        "state": "pending",
+        "fallback": "https://ctee.kr/place/kjibooks",
+        "price": "12,900원",
+        "pendingBtn": true
+      }
+    },
+    "mobile_landing_overflow": {
+      "docScrollWidth": 390,
+      "bodyScrollWidth": 390,
+      "innerWidth": 390,
+      "offenders": []
+    },
+    "mobile_result_overflow": {
+      "docScrollWidth": 390,
+      "bodyScrollWidth": 390,
+      "innerWidth": 390,
+      "offenders": []
+    },
+    "preview_files": {
+      "landing.png": 337418,
+      "quiz.png": 138363,
+      "result.png": 302421,
+      "og.png": 300525,
+      "landing_mobile.png": 422455,
+      "result_mobile.png": 418525
+    },
+    "console_errors": [],
+    "page_errors": [],
+    "external_requests": []
+  }
+}

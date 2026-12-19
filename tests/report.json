@@ -1,11 +1,11 @@
 {
   "project": "projects/ai-income-finder",
-  "started_at": "2026-12-20T00:25:02+09:00",
-  "finished_at": "2026-12-20T00:25:36+09:00",
-  "base_url": "http://127.0.0.1:56141/",
+  "started_at": "2026-12-20T00:54:01+09:00",
+  "finished_at": "2026-12-20T00:54:25+09:00",
+  "base_url": "http://127.0.0.1:45907/",
   "summary": {
-    "total": 71,
-    "passed": 71,
+    "total": 73,
+    "passed": 73,
     "failed": 0
   },
   "checks": [
@@ -13,7 +13,7 @@
       "id": "server.serves",
       "name": "로컬 HTTP 서버가 index.html을 서빙",
       "ok": true,
-      "detail": "http://127.0.0.1:56141/"
+      "detail": "http://127.0.0.1:45907/"
     },
     {
       "id": "config.siteUrl",
@@ -22,10 +22,22 @@
       "detail": "https://koreansumilim.github.io/ai-income-finder/"
     },
     {
-      "id": "config.coupang_default",
-      "name": "config.js coupangBanner 기본 비활성(enabled:false) + title/description/url/ctaLabel 필드",
+      "id": "config.coupang_live",
+      "name": "config.js coupangBanner 활성(enabled:true · 쿠팡 파트너스 https 링크) + title/description/url/ctaLabel 필드",
       "ok": true,
-      "detail": "enabled: false,     title: '이 루트에 필요한 준비물 한 번에 보기',     description: '쿠팡에서 함께 많이 찾는 도서·문구·준비물을 모아 두었어요.',     url: '',     ctaLabel: '쿠팡에서 보"
+      "detail": "enabled: true,     title: '이 루트 시작할 때 많이 보는 AI 실전 입문서',     description: '「된다! 하루 만에 끝내는 챗GPT 활용법」 — 비전공자·초보자도 바로 따라 하는 실무 활용서',     url: 'h"
+    },
+    {
+      "id": "config.kitLinks5",
+      "name": "config.js kitLinks 5개 유형 모두 크티 상품 URL(https://ctee.kr/item/store/130780)로 설정",
+      "ok": true,
+      "detail": "{'quiet_file': 'https://ctee.kr/item/store/130780', 'global_niche': 'https://ctee.kr/item/store/130780', 'micro_webtool': 'https://ctee.kr/item/store/130780', 'automation_sheet': 'https://ctee.kr/item/store/130780', 'digital_stationery': 'https://ctee.kr/item/store/130780'}"
+    },
+    {
+      "id": "config.kitComingSoon_false",
+      "name": "config.js kitComingSoon:false (키트 구매 버튼 활성 상태)",
+      "ok": true,
+      "detail": ""
     },
     {
       "id": "seo.lang",
@@ -169,13 +181,13 @@
       "id": "result.quiet_file",
       "name": "[quiet_file] 퀴즈→결과: 조용한 디지털 파일 제작자 (로드맵 4주·도구·실수·키트·공유)",
       "ok": true,
-      "detail": "weeks=4 tasks=[4, 4, 4, 4] tools=6 mistakes=4 kit=pending url=r=quiet_file&a=t60-write-pc-hidden-kr-file"
+      "detail": "weeks=4 tasks=[4, 4, 4, 4] tools=6 mistakes=4 kit=active url=r=quiet_file&a=t60-write-pc-hidden-kr-file"
     },
     {
       "id": "result.quiet_file.url",
       "name": "[quiet_file] 결과 URL에 r·a 파라미터 기록",
       "ok": true,
-      "detail": "http://127.0.0.1:56141/?r=quiet_file&a=t60-write-pc-hidden-kr-file"
+      "detail": "http://127.0.0.1:45907/?r=quiet_file&a=t60-write-pc-hidden-kr-file"
     },
     {
       "id": "layout.desktop_1280_result",
@@ -193,7 +205,7 @@
       "id": "share.quiet_file.copy",
       "name": "[quiet_file] 공유 링크 복사 → 클립보드에 현재 결과 URL",
       "ok": true,
-      "detail": "clipboard=http://127.0.0.1:56141/?r=quiet_file&a=t60-write-pc-hidden-kr-file"
+      "detail": "clipboard=http://127.0.0.1:45907/?r=quiet_file&a=t60-write-pc-hidden-kr-file"
     },
     {
       "id": "share.quiet_file.reopen",
@@ -211,31 +223,31 @@
       "id": "result.global_niche",
       "name": "[global_niche] 퀴즈→결과: 얼굴 없는 글로벌 틈새 셀러 (로드맵 4주·도구·실수·키트·공유)",
       "ok": true,
-      "detail": "weeks=4 tasks=[4, 4, 4, 4] tools=6 mistakes=4 kit=pending url=r=global_niche&a=t120-write-pc-any-global-file"
+      "detail": "weeks=4 tasks=[4, 4, 4, 4] tools=6 mistakes=4 kit=active url=r=global_niche&a=t120-write-pc-any-global-file"
     },
     {
       "id": "result.global_niche.url",
       "name": "[global_niche] 결과 URL에 r·a 파라미터 기록",
       "ok": true,
-      "detail": "http://127.0.0.1:56141/?r=global_niche&a=t120-write-pc-any-global-file"
+      "detail": "http://127.0.0.1:45907/?r=global_niche&a=t120-write-pc-any-global-file"
     },
     {
       "id": "result.micro_webtool",
       "name": "[micro_webtool] 퀴즈→결과: 검색 유입형 마이크로 웹툴 메이커 (로드맵 4주·도구·실수·키트·공유)",
       "ok": true,
-      "detail": "weeks=4 tasks=[4, 4, 4, 4] tools=6 mistakes=4 kit=pending url=r=micro_webtool&a=t60-system-pc-blog-global-tool"
+      "detail": "weeks=4 tasks=[4, 4, 4, 4] tools=6 mistakes=4 kit=active url=r=micro_webtool&a=t60-system-pc-blog-global-tool"
     },
     {
       "id": "result.micro_webtool.url",
       "name": "[micro_webtool] 결과 URL에 r·a 파라미터 기록",
       "ok": true,
-      "detail": "http://127.0.0.1:56141/?r=micro_webtool&a=t60-system-pc-blog-global-tool"
+      "detail": "http://127.0.0.1:45907/?r=micro_webtool&a=t60-system-pc-blog-global-tool"
     },
     {
       "id": "share.micro_webtool.copy",
       "name": "[micro_webtool] 공유 링크 복사 → 클립보드에 현재 결과 URL",
       "ok": true,
-      "detail": "clipboard=http://127.0.0.1:56141/?r=micro_webtool&a=t60-system-pc-blog-global-tool"
+      "detail": "clipboard=http://127.0.0.1:45907/?r=micro_webtool&a=t60-system-pc-blog-global-tool"
     },
     {
       "id": "share.micro_webtool.reopen",
@@ -253,25 +265,25 @@
       "id": "result.automation_sheet",
       "name": "[automation_sheet] 퀴즈→결과: 생활밀착 자동화 시트·템플릿 크리에이터 (로드맵 4주·도구·실수·키트·공유)",
       "ok": true,
-      "detail": "weeks=4 tasks=[4, 4, 4, 4] tools=6 mistakes=4 kit=pending url=r=automation_sheet&a=t60-system-pc-hidden-kr-sheet"
+      "detail": "weeks=4 tasks=[4, 4, 4, 4] tools=6 mistakes=4 kit=active url=r=automation_sheet&a=t60-system-pc-hidden-kr-sheet"
     },
     {
       "id": "result.automation_sheet.url",
       "name": "[automation_sheet] 결과 URL에 r·a 파라미터 기록",
       "ok": true,
-      "detail": "http://127.0.0.1:56141/?r=automation_sheet&a=t60-system-pc-hidden-kr-sheet"
+      "detail": "http://127.0.0.1:45907/?r=automation_sheet&a=t60-system-pc-hidden-kr-sheet"
     },
     {
       "id": "result.digital_stationery",
       "name": "[digital_stationery] 퀴즈→결과: 디지털 문구·플래너 디자이너 (로드맵 4주·도구·실수·키트·공유)",
       "ok": true,
-      "detail": "weeks=4 tasks=[4, 4, 4, 4] tools=6 mistakes=4 kit=pending url=r=digital_stationery&a=t60-design-pc-hidden-kr-sheet"
+      "detail": "weeks=4 tasks=[4, 4, 4, 4] tools=6 mistakes=4 kit=active url=r=digital_stationery&a=t60-design-pc-hidden-kr-sheet"
     },
     {
       "id": "result.digital_stationery.url",
       "name": "[digital_stationery] 결과 URL에 r·a 파라미터 기록",
       "ok": true,
-      "detail": "http://127.0.0.1:56141/?r=digital_stationery&a=t60-design-pc-hidden-kr-sheet"
+      "detail": "http://127.0.0.1:45907/?r=digital_stationery&a=t60-design-pc-hidden-kr-sheet"
     },
     {
       "id": "nav.types_from_result",
@@ -322,10 +334,10 @@
       "detail": "pending"
     },
     {
-      "id": "coupang.default_hidden",
-      "name": "기본 설정(enabled:false)에서는 결과 화면에 쿠팡 배너 없음",
+      "id": "coupang.live_active",
+      "name": "실제 config.js: 결과 화면 하단에 쿠팡 배너 + 필수 대가성 문구 표시",
       "ok": true,
-      "detail": "None"
+      "detail": "{'state': 'active', 'title': '이 루트 시작할 때 많이 보는 AI 실전 입문서', 'desc': '「된다! 하루 만에 끝내는 챗GPT 활용법」 — 비전공자·초보자도 바로 따라 하는 실무 활용서', 'disclosure': '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.', 'ctaHref': 'https://link.coupang.com/a/jB6jzQKUcS', 'ctaText': '쿠팡에서 보기 ↗', 'ctaTarget': '_blank', 'ctaRel': 'noopener sponsored nofollow', 'isLast': True, 'height': 174}"
     },
     {
       "id": "coupang.disabled_with_url",
@@ -352,10 +364,10 @@
       "detail": "scrollWidth=1280"
     },
     {
-      "id": "kit.default_pending5",
-      "name": "기본 설정: 5개 유형 모두 '준비 중' + 폴백 https://ctee.kr/place/kjibooks + 12,900원 표기",
+      "id": "kit.live_active5",
+      "name": "실제 config.js: 5개 유형 모두 크티 키트 구매 버튼 활성(https://ctee.kr/item/store/130780 · 새 탭 · 12,900원)",
       "ok": true,
-      "detail": "{'quiet_file': {'state': 'pending', 'fallback': 'https://ctee.kr/place/kjibooks', 'price': '12,900원', 'pendingBtn': True}, 'global_niche': {'state': 'pending', 'fallback': 'https://ctee.kr/place/kjibooks', 'price': '12,900원', 'pendingBtn': True}, 'micro_webtool': {'state': 'pending', 'fallback': 'https://ctee.kr/place/kjibooks', 'price': '12,900원', 'pendingBtn': True}, 'automation_sheet': {'state': 'pending', 'fallback': 'https://ctee.kr/place/kjibooks', 'price': '12,900원', 'pendingBtn': True}, 'digital_stationery': {'state': 'pending', 'fallback': 'https://ctee.kr/place/kjibooks', 'price': '12,900원', 'pendingBtn': True}}"
+      "detail": "{'quiet_file': {'state': 'active', 'href': 'https://ctee.kr/item/store/130780', 'target': '_blank', 'price': '12,900원', 'pendingBtn': False}, 'global_niche': {'state': 'active', 'href': 'https://ctee.kr/item/store/130780', 'target': '_blank', 'price': '12,900원', 'pendingBtn': False}, 'micro_webtool': {'state': 'active', 'href': 'https://ctee.kr/item/store/130780', 'target': '_blank', 'price': '12,900원', 'pendingBtn': False}, 'automation_sheet': {'state': 'active', 'href': 'https://ctee.kr/item/store/130780', 'target': '_blank', 'price': '12,900원', 'pendingBtn': False}, 'digital_stationery': {'state': 'active', 'href': 'https://ctee.kr/item/store/130780', 'target': '_blank', 'price': '12,900원', 'pendingBtn': False}}"
     },
     {
       "id": "coupang.mobile390",
@@ -409,7 +421,7 @@
       "id": "previews.files",
       "name": "대표 스크린샷 3장(landing·quiz·result)+모바일·OG 저장",
       "ok": true,
-      "detail": "{'landing.png': 337418, 'quiz.png': 138363, 'result.png': 302421, 'og.png': 300525, 'landing_mobile.png': 422455, 'result_mobile.png': 418525}"
+      "detail": "{'landing.png': 337418, 'quiz.png': 138390, 'result.png': 301841, 'og.png': 300525, 'landing_mobile.png': 422455, 'result_mobile.png': 417955}"
     },
     {
       "id": "console.errors0",
@@ -497,27 +509,27 @@
     "archetype_results": {
       "quiet_file": {
         "reached": "quiet_file",
-        "url": "http://127.0.0.1:56141/?r=quiet_file&a=t60-write-pc-hidden-kr-file",
+        "url": "http://127.0.0.1:45907/?r=quiet_file&a=t60-write-pc-hidden-kr-file",
         "title": "조용한 디지털 파일 제작자"
       },
       "global_niche": {
         "reached": "global_niche",
-        "url": "http://127.0.0.1:56141/?r=global_niche&a=t120-write-pc-any-global-file",
+        "url": "http://127.0.0.1:45907/?r=global_niche&a=t120-write-pc-any-global-file",
         "title": "얼굴 없는 글로벌 틈새 셀러"
       },
       "micro_webtool": {
         "reached": "micro_webtool",
-        "url": "http://127.0.0.1:56141/?r=micro_webtool&a=t60-system-pc-blog-global-tool",
+        "url": "http://127.0.0.1:45907/?r=micro_webtool&a=t60-system-pc-blog-global-tool",
         "title": "검색 유입형 마이크로 웹툴 메이커"
       },
       "automation_sheet": {
         "reached": "automation_sheet",
-        "url": "http://127.0.0.1:56141/?r=automation_sheet&a=t60-system-pc-hidden-kr-sheet",
+        "url": "http://127.0.0.1:45907/?r=automation_sheet&a=t60-system-pc-hidden-kr-sheet",
         "title": "생활밀착 자동화 시트·템플릿 크리에이터"
       },
       "digital_stationery": {
         "reached": "digital_stationery",
-        "url": "http://127.0.0.1:56141/?r=digital_stationery&a=t60-design-pc-hidden-kr-sheet",
+        "url": "http://127.0.0.1:45907/?r=digital_stationery&a=t60-design-pc-hidden-kr-sheet",
         "title": "디지털 문구·플래너 디자이너"
       }
     },
@@ -620,34 +632,39 @@
     },
     "default_kit_states": {
       "quiet_file": {
-        "state": "pending",
-        "fallback": "https://ctee.kr/place/kjibooks",
+        "state": "active",
+        "href": "https://ctee.kr/item/store/130780",
+        "target": "_blank",
         "price": "12,900원",
-        "pendingBtn": true
+        "pendingBtn": false
       },
       "global_niche": {
-        "state": "pending",
-        "fallback": "https://ctee.kr/place/kjibooks",
+        "state": "active",
+        "href": "https://ctee.kr/item/store/130780",
+        "target": "_blank",
         "price": "12,900원",
-        "pendingBtn": true
+        "pendingBtn": false
       },
       "micro_webtool": {
-        "state": "pending",
-        "fallback": "https://ctee.kr/place/kjibooks",
+        "state": "active",
+        "href": "https://ctee.kr/item/store/130780",
+        "target": "_blank",
         "price": "12,900원",
-        "pendingBtn": true
+        "pendingBtn": false
       },
       "automation_sheet": {
-        "state": "pending",
-        "fallback": "https://ctee.kr/place/kjibooks",
+        "state": "active",
+        "href": "https://ctee.kr/item/store/130780",
+        "target": "_blank",
         "price": "12,900원",
-        "pendingBtn": true
+        "pendingBtn": false
       },
       "digital_stationery": {
-        "state": "pending",
-        "fallback": "https://ctee.kr/place/kjibooks",
+        "state": "active",
+        "href": "https://ctee.kr/item/store/130780",
+        "target": "_blank",
         "price": "12,900원",
-        "pendingBtn": true
+        "pendingBtn": false
       }
     },
     "mobile_landing_overflow": {
@@ -664,11 +681,11 @@
     },
     "preview_files": {
       "landing.png": 337418,
-      "quiz.png": 138363,
-      "result.png": 302421,
+      "quiz.png": 138390,
+      "result.png": 301841,
       "og.png": 300525,
       "landing_mobile.png": 422455,
-      "result_mobile.png": 418525
+      "result_mobile.png": 417955
     },
     "console_errors": [],
     "page_errors": [],

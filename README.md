@@ -88,11 +88,11 @@ window.AI_INCOME_FINDER_CONFIG = {
   kitComingSoon: false,          // true → 연결 URL이 있어도 전체 "준비 중"
 
   kitLinks: {
-    quiet_file: '',              // 예: 'https://ctee.kr/item/store/000000'
-    global_niche: '',
-    micro_webtool: '',
-    automation_sheet: '',
-    digital_stationery: ''
+    quiet_file: 'https://ctee.kr/item/store/130780',
+    global_niche: 'https://ctee.kr/item/store/130780',
+    micro_webtool: 'https://ctee.kr/item/store/130780',
+    automation_sheet: 'https://ctee.kr/item/store/130780',
+    digital_stationery: 'https://ctee.kr/item/store/130780'
   },
 
   kitFallbackUrl: 'https://ctee.kr/place/kjibooks',
@@ -100,11 +100,11 @@ window.AI_INCOME_FINDER_CONFIG = {
 
   siteUrl: 'https://koreansumilim.github.io/ai-income-finder/',
 
-  coupangBanner: {             // 쿠팡 파트너스 배너 (기본 비활성)
-    enabled: false,            // true + url(http/https) 이면 결과 화면 하단에 노출
-    title: '이 루트에 필요한 준비물 한 번에 보기',
-    description: '쿠팡에서 함께 많이 찾는 도서·문구·준비물을 모아 두었어요.',
-    url: '',
+  coupangBanner: {             // 쿠팡 파트너스 배너 (1팀 파트너스 추천 링크로 활성화)
+    enabled: true,             // true + url(http/https) 이면 결과 화면 하단에 노출
+    title: '이 루트 시작할 때 많이 보는 AI 실전 입문서',
+    description: '「된다! 하루 만에 끝내는 챗GPT 활용법」 — 비전공자·초보자도 바로 따라 하는 실무 활용서',
+    url: 'https://link.coupang.com/a/jB6jzQKUcS',
     ctaLabel: '쿠팡에서 보기'
   }
 };
@@ -118,14 +118,15 @@ window.AI_INCOME_FINDER_CONFIG = {
 3. `kitComingSoon: true`로 바꾸면 URL이 이미 들어가 있어도 모든 유형을 한 번에 "준비 중"으로 둘 수 있습니다.
 4. 키트 가격·문구는 `kitPriceLabel` / `kitPriceNote`만 고치면 전체에 반영됩니다.
 
-> 현재 기본값은 5개 유형 모두 URL이 비어 있어 "준비 중" 상태이며, 폴백으로 KJI 출판 플레이스 링크가 걸려 있습니다.
+> 현재 값: 5개 유형 모두 크티 상품(`https://ctee.kr/item/store/130780`, 12,900원)으로 연결되어 결과 화면 키트 카드가 **활성 구매 버튼**으로 표시됩니다.
+> `coupangBanner`도 `enabled: true`로 활성화되어 결과 화면 최하단에 쿠팡 파트너스 배너와 필수 대가성 문구가 함께 표시됩니다.
 > 실제 결제·환불은 연결한 마켓(크티·와디즈 등) 페이지에서 이뤄집니다.
 
 ## 5. SEO · 배포 메모
 
 - 배포 주소: **https://koreansumilim.github.io/ai-income-finder/** (저장소 `koreansumilim/ai-income-finder`, GitHub Pages `main` root)
 - `config.js`의 `siteUrl`과 `index.html`의 `canonical`·`og:url`은 `https://koreansumilim.github.io/ai-income-finder/`, `og:image`·`twitter:image`는 `https://koreansumilim.github.io/ai-income-finder/previews/og.png`로 설정되어 있습니다.
-- 쿠팡 파트너스 배너: 쿠팡 파트너스 사이트 목록에 배포 주소를 등록한 뒤 `config.js`의 `coupangBanner.url`에 파트너스 링크를 넣고 `enabled: true`로 바꾸면 결과 화면 하단에 배너와 필수 안내 문구(「이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.」)가 함께 표시됩니다. `url`이 비어 있거나 `http(s)://`가 아니면 `enabled: true`여도 표시되지 않습니다.
+- 쿠팡 파트너스 배너: 쿠팡 파트너스 사이트 목록에 배포 주소 등록·추천 링크 수신 후 `config.js`의 `coupangBanner.url`에 파트너스 링크를 넣고 `enabled: true`로 설정해 두었습니다(현재 적용: `https://link.coupang.com/a/jB6jzQKUcS`). 결과 화면 하단에 배너와 필수 안내 문구(「이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.」)가 함께 표시됩니다. `url`이 비어 있거나 `http(s)://`가 아니면 `enabled: true`여도 표시되지 않습니다.
 
 - `<title>` 48자, `meta description` 149자, `meta keywords`, Open Graph 5종, Twitter `summary_large_image`,
   JSON-LD `FAQPage` 8문항(화면 FAQ와 1:1 일치)이 들어가 있습니다.
@@ -143,15 +144,15 @@ python3 tests/verify.py
 - 로컬 HTTP 서버를 임의 포트로 띄우고 **Playwright headless Chromium**으로 검사합니다.
 - 결과는 콘솔과 `tests/report.json`에 기록, 실패가 있으면 종료 코드 1.
 - 작업 환경에 번들된 Chromium 라이브러리(`/workspace/.local/chromium-deps/...`)가 있으면 스크립트가 자동으로 `LD_LIBRARY_PATH`에 추가합니다.
-- 검사 항목(총 71개):
+- 검사 항목(총 73개):
   - 정적/SEO: title·description·keywords·OG 5종·Twitter·canonical·JSON-LD FAQ 8문항·h1·유형 카드 5개·CTA
   - 데스크톱 1280: 랜딩/결과 가로 스크롤 0, 히어로 2단, 유형 카드 5열, 로드맵 4열
   - 퀴즈: 진행률(17%→33%…), 이전/다음, 선택 유지, '처음부터' 초기화
   - 5가지 결과 유형 UI 풀 플로우(대표 답변 5세트): 필수 섹션 수량, 결과 URL 파라미터, 문서 title
   - 공유: 결과 링크 복사 → 클립보드 값 = 현재 URL → 새 탭에서 같은 결과·답변 복원 → '다시 테스트하기'
   - 486개 전체 답변 조합 계산(5개 유형 모두 도달, 각 유형 10% 이상) + 유형별 콘텐츠 스키마
-  - `config.js` 키트 상태 3가지: 기본(준비 중×5 + KJI 폴백) / URL 연결 시 활성 버튼 / `kitComingSoon` 토글
-  - `coupangBanner` 상태 5가지: 기본 비활성 / enabled:false+url / enabled:true+빈 url / 활성 렌더링(필수 안내 문구·CTA 새 탭·결과 최하단) / 모바일 390 가로 넘침 0
+  - `config.js` 키트 상태: live(5개 유형 모두 크티 상품 URL 활성) / URL 연결 시 활성 버튼 / 준비 중 + KJI 폴백 / `kitComingSoon` 토글
+  - `coupangBanner` 상태: live 활성(쿠팡 파트너스 링크·필수 대가성 문구·결과 최하단) / enabled:false+url / enabled:true+빈 url / 활성 렌더링(필수 안내 문구·CTA 새 탭·결과 최하단) / 모바일 390 가로 넘침 0
   - `siteUrl`·절대 OG/Twitter/canonical URL 일치
   - 모바일 390×844(iPhone 크기, 터치): 랜딩·전 문항·결과 가로 스크롤 0, 옵션 높이 44px↑, CTA·공유 버튼 48px↑, 다시 테스트
   - 콘솔 에러 0 · 페이지 예외 0 · 외부 네트워크 요청 0 · 로컬 리소스 로드 실패 0
@@ -159,7 +160,7 @@ python3 tests/verify.py
   - `previews/og.png`(1200×630) 자동 생성 + 대표 스크린샷 존재 확인
 
 ### 최근 검증 결과 (2026-12-20 KST)
-- **71 / 71 통과 · 실패 0건** (`tests/report.json`)
+- **73 / 73 통과 · 실패 0건** (`tests/report.json`) — 2026-12-20 키트·쿠팡 배너 연결 후 재검증
 - 486 조합 분포: quiet_file 109 / global_niche 83 / micro_webtool 98 / automation_sheet 64 / digital_stationery 132
 - 콘솔 에러 0, 페이지 예외 0, 외부 요청 0
 - 모바일 390px: 랜딩/퀴즈/결과 모두 `scrollWidth = 390` (가로 스크롤 0)

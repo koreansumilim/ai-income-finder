@@ -21,10 +21,10 @@
       를 넣어 주세요. 비워 두면 공유 링크는 현재 접속 주소를 그대로 사용합니다.
 
    4) 쿠팡 파트너스 배너 (coupangBanner)
-      - 기본은 enabled: false 로 꺼져 있습니다.
+      - enabled: false 로 두면 꺼집니다.
       - 쿠팡 파트너스 사이트 목록에 배포 주소(https://koreansumilim.github.io/ai-income-finder/)를
         등록한 뒤, url에 파트너스 링크(https://...)를 넣고 enabled: true 로 바꾸면
-        결과 화면 하단에 배너가 바로 표시됩니다.
+        결과 화면 하단에 배너가 바로 표시됩니다. (현재 1팀 파트너스 추천 링크로 활성화됨)
       - 배너가 표시될 때는 「이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른
         일정액의 수수료를 제공받습니다.」 필수 안내 문구가 항상 함께 렌더링됩니다.
       - enabled가 true여도 url이 비어 있거나 http(s) 주소가 아니면 배너를 표시하지 않습니다.
@@ -43,23 +43,23 @@ window.AI_INCOME_FINDER_CONFIG = {
 
   /* 유형별 실행 스타터 키트 상품 URL. 예: 'https://ctee.kr/item/store/000000' */
   kitLinks: {
-    quiet_file: '',
-    global_niche: '',
-    micro_webtool: '',
-    automation_sheet: '',
-    digital_stationery: ''
+    quiet_file: 'https://ctee.kr/item/store/130780',
+    global_niche: 'https://ctee.kr/item/store/130780',
+    micro_webtool: 'https://ctee.kr/item/store/130780',
+    automation_sheet: 'https://ctee.kr/item/store/130780',
+    digital_stationery: 'https://ctee.kr/item/store/130780'
   },
 
   /* 키트 링크가 아직 없을 때 보여 줄 안내 페이지 */
   kitFallbackUrl: 'https://ctee.kr/place/kjibooks',
   kitFallbackLabel: 'KJI 출판 플레이스 둘러보기',
 
-  /* 쿠팡 파트너스 배너 (기본 비활성 — 링크 등록 후 enabled: true 로 켜면 노출) */
+  /* 쿠팡 파트너스 배너 (1팀 쿠팡 파트너스 사이트 등록 완료 · 추천 링크 연결로 활성화) */
   coupangBanner: {
-    enabled: false,
-    title: '이 루트에 필요한 준비물 한 번에 보기',
-    description: '쿠팡에서 함께 많이 찾는 도서·문구·준비물을 모아 두었어요.',
-    url: '',
+    enabled: true,
+    title: '이 루트 시작할 때 많이 보는 AI 실전 입문서',
+    description: '「된다! 하루 만에 끝내는 챗GPT 활용법」 — 비전공자·초보자도 바로 따라 하는 실무 활용서',
+    url: 'https://link.coupang.com/a/jB6jzQKUcS',
     ctaLabel: '쿠팡에서 보기'
   },
 

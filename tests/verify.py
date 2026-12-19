@@ -291,9 +291,17 @@ def main():
         check("config.siteUrl", "config.js siteUrl = 배포 주소", config_site_url == DEPLOY_URL, config_site_url)
         m_coupang = re.search(r"coupangBanner:\s*\{([^}]*)\}", config_js, re.S)
         coupang_block = m_coupang.group(1) if m_coupang else ""
-        check("config.coupang_default", "config.js coupangBanner 기본 비활성(enabled:false) + title/description/url/ctaLabel 필드",
-              bool(m_coupang) and re.search(r"enabled:\s*false", coupang_block) is not None and all(k in coupang_block for k in ["title:", "description:", "url:", "ctaLabel:"]),
+        check("config.coupang_live", "config.js coupangBanner 활성(enabled:true · 쿠팡 파트너스 https 링크) + title/description/url/ctaLabel 필드",
+              bool(m_coupang) and re.search(r"enabled:\s*true", coupang_block) is not None and re.search(r"url:\s*'https://link\.coupang\.com/[^']+'", coupang_block) is not None and all(k in coupang_block for k in ["title:", "description:", "url:", "ctaLabel:"]),
               coupang_block.strip().replace("\n", " ")[:140])
+        m_kitlinks = re.search(r"kitLinks:\s*\{([^}]*)\}", config_js, re.S)
+        kitlinks_block = m_kitlinks.group(1) if m_kitlinks else ""
+        kitlinks_map = dict(re.findall(r"(\w+):\s*'([^']*)'", kitlinks_block))
+        check("config.kitLinks5", "config.js kitLinks 5개 유형 모두 크티 상품 URL(https://ctee.kr/item/store/130780)로 설정",
+              set(kitlinks_map) == {"quiet_file", "global_niche", "micro_webtool", "automation_sheet", "digital_stationery"}
+              and all(v == "https://ctee.kr/item/store/130780" for v in kitlinks_map.values()),
+              kitlinks_map)
+        check("config.kitComingSoon_false", "config.js kitComingSoon:false (키트 구매 버튼 활성 상태)", re.search(r"kitComingSoon:\s*false", config_js) is not None, "")
 
         with sync_playwright() as p:
             browser = p.chromium.launch(args=["--no-sandbox"])
@@ -615,12 +623,18 @@ def main():
             ctx_c.add_init_script(NO_SMOOTH_SCROLL)
             result_url = base_url + "?r=quiet_file&a=t60-write-pc-hidden-kr-file"
 
-            # 기본 config.js는 비활성 — 배너 없음
+            # 실제 config.js — 쿠팡 배너 활성(쿠팡 파트너스 링크 + 필수 안내 문구)
             pc0 = ctx_c.new_page()
             tracker.attach(pc0, "coupang-default")
             pc0.goto(result_url, wait_until="networkidle")
             c0 = inspect_result(pc0)["coupang"]
-            check("coupang.default_hidden", "기본 설정(enabled:false)에서는 결과 화면에 쿠팡 배너 없음", c0 is None, c0)
+            check("coupang.live_active", "실제 config.js: 결과 화면 하단에 쿠팡 배너 + 필수 대가성 문구 표시",
+                  bool(c0) and c0["state"] == "active" and c0["title"] == "이 루트 시작할 때 많이 보는 AI 실전 입문서"
+                  and c0["desc"] == "「된다! 하루 만에 끝내는 챗GPT 활용법」 — 비전공자·초보자도 바로 따라 하는 실무 활용서"
+                  and c0["disclosure"] == COUPANG_DISCLOSURE and c0["ctaHref"] == "https://link.coupang.com/a/jB6jzQKUcS"
+                  and c0["ctaTarget"] == "_blank" and "sponsored" in (c0["ctaRel"] or "")
+                  and "쿠팡에서 보기" in c0["ctaText"] and c0["isLast"] and c0["height"] > 60,
+                  c0)
             pc0.close()
 
             # enabled=false + url 있어도 숨김
@@ -662,14 +676,14 @@ def main():
             pc3.close()
             ctx_c.close()
 
-            # D-3: 기본 config.js (변경 없음) → 모든 유형 준비 중 + 폴백 링크
+            # D-3: 실제 config.js → 5개 유형 모두 크티 키트 구매 버튼 활성 + 12,900원
             default_kit_states = {}
             for type_id, answers in ARCHETYPES.items():
                 page.goto(base_url + f"?r={type_id}&a={'-'.join(answers)}", wait_until="networkidle")
                 inf = inspect_result(page)
-                default_kit_states[type_id] = {"state": inf["kitState"], "fallback": inf["kitFallbackHref"], "price": inf["kitPriceText"], "pendingBtn": inf["kitDisabledBtn"]}
-            check("kit.default_pending5", "기본 설정: 5개 유형 모두 '준비 중' + 폴백 https://ctee.kr/place/kjibooks + 12,900원 표기",
-                  all(v["state"] == "pending" and v["fallback"] == "https://ctee.kr/place/kjibooks" and v["price"] == "12,900원" and v["pendingBtn"] for v in default_kit_states.values()),
+                default_kit_states[type_id] = {"state": inf["kitState"], "href": inf["kitActiveHref"], "target": inf["kitActiveTarget"], "price": inf["kitPriceText"], "pendingBtn": inf["kitDisabledBtn"]}
+            check("kit.live_active5", "실제 config.js: 5개 유형 모두 크티 키트 구매 버튼 활성(https://ctee.kr/item/store/130780 · 새 탭 · 12,900원)",
+                  all(v["state"] == "active" and v["href"] == "https://ctee.kr/item/store/130780" and v["target"] == "_blank" and v["price"] == "12,900원" and not v["pendingBtn"] for v in default_kit_states.values()),
                   default_kit_states)
             metrics["default_kit_states"] = default_kit_states
 

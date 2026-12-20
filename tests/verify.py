@@ -298,6 +298,14 @@ def main():
         check("config.coupang_live", "config.js coupangBanner 활성(enabled:true · 쿠팡 파트너스 https 링크) + title/description/url/ctaLabel 필드",
               bool(m_coupang) and re.search(r"enabled:\s*true", coupang_block) is not None and re.search(r"url:\s*'https://link\.coupang\.com/[^']+'", coupang_block) is not None and all(k in coupang_block for k in ["title:", "description:", "url:", "ctaLabel:"]),
               coupang_block.strip().replace("\n", " ")[:140])
+        m_coupang_mid = re.search(r"coupangMidBanner:\s*\{([^}]*)\}", config_js, re.S)
+        coupang_mid_block = m_coupang_mid.group(1) if m_coupang_mid else ""
+        check("config.coupang_mid_live", "config.js coupangMidBanner 활성(enabled:true) + kicker·title·description·url·ctaLabel·공식 대가성 문구",
+              bool(m_coupang_mid) and re.search(r"enabled:\s*true", coupang_mid_block) is not None
+              and re.search(r"url:\s*'https://link\.coupang\.com/[^']+'", coupang_mid_block) is not None
+              and all(k in coupang_mid_block for k in ["kicker:", "title:", "description:", "url:", "ctaLabel:", "disclosure:"])
+              and "badge:" not in coupang_mid_block,
+              coupang_mid_block.strip().replace("\n", " ")[:160])
         m_kitlinks = re.search(r"kitLinks:\s*\{([^}]*)\}", config_js, re.S)
         kitlinks_block = m_kitlinks.group(1) if m_kitlinks else ""
         kitlinks_map = dict(re.findall(r"(\w+):\s*'([^']*)'", kitlinks_block))
@@ -355,6 +363,26 @@ def main():
                         startButtons: document.querySelectorAll('[data-action="start"]').length,
                         resultHidden: document.querySelector('#result').hidden,
                         quizHidden: document.querySelector('#quiz').hidden,
+                        midSlotState: document.querySelector('#coupang-mid-slot') ? document.querySelector('#coupang-mid-slot').getAttribute('data-slot-state') : '',
+                        midSlotHidden: document.querySelector('#coupang-mid-slot') ? document.querySelector('#coupang-mid-slot').hidden : null,
+                        midVisible: !!(document.querySelector('#coupang-mid-slot .tip-pick') && document.querySelector('#coupang-mid-slot .tip-pick').offsetParent !== null),
+                        midTag: document.querySelector('#coupang-mid-card') ? document.querySelector('#coupang-mid-card').tagName : '',
+                        midKicker: document.querySelector('.tip-pick-kicker') ? document.querySelector('.tip-pick-kicker').textContent : '',
+                        midTitle: document.querySelector('.tip-pick-title') ? document.querySelector('.tip-pick-title').textContent : '',
+                        midDesc: document.querySelector('.tip-pick-desc') ? document.querySelector('.tip-pick-desc').textContent : '',
+                        midCta: document.querySelector('#coupang-mid-cta') ? document.querySelector('#coupang-mid-cta').textContent.trim() : '',
+                        midHref: document.querySelector('#coupang-mid-card') ? document.querySelector('#coupang-mid-card').getAttribute('href') : '',
+                        midTarget: document.querySelector('#coupang-mid-card') ? document.querySelector('#coupang-mid-card').getAttribute('target') : '',
+                        midRel: document.querySelector('#coupang-mid-card') ? document.querySelector('#coupang-mid-card').getAttribute('rel') : '',
+                        midDisclosure: document.querySelector('#coupang-mid-disclosure') ? document.querySelector('#coupang-mid-disclosure').textContent : '',
+                        midPartner: document.querySelector('#coupang-mid-card') ? document.querySelector('#coupang-mid-card').textContent.includes('쿠팡 파트너스') : false,
+                        midBadgeCount: document.querySelectorAll('#coupang-mid-card .promo-badge').length,
+                        midFootFont: document.querySelector('.tip-pick-foot') ? getComputedStyle(document.querySelector('.tip-pick-foot')).fontSize : '',
+                        midRect: (() => { const el = document.querySelector('#coupang-mid-card'); if (!el) return null; const r = el.getBoundingClientRect(); return {top: Math.round(r.top + window.scrollY), bottom: Math.round(r.bottom + window.scrollY), w: Math.round(r.width), h: Math.round(r.height)}; })(),
+                        typesBottom: (() => { const el = document.querySelector('#types'); if (!el) return null; const r = el.getBoundingClientRect(); return Math.round(r.bottom + window.scrollY); })(),
+                        faqTop: (() => { const el = document.querySelector('#faq'); if (!el) return null; const r = el.getBoundingClientRect(); return Math.round(r.top + window.scrollY); })(),
+                        landingBannerSlotState: document.querySelector('#coupang-banner-slot') ? document.querySelector('#coupang-banner-slot').getAttribute('data-slot-state') : '',
+                        landingBanner: (() => { const b = document.querySelector('#coupang-banner-landing'); if (!b) return null; const r = b.getBoundingClientRect(); return {state: b.getAttribute('data-coupang-state'), visible: b.offsetParent !== null, top: Math.round(r.top + window.scrollY), title: document.querySelector('#coupang-banner-landing .coupang-title') ? document.querySelector('#coupang-banner-landing .coupang-title').textContent.trim() : '', desc: document.querySelector('#coupang-banner-landing .coupang-desc') ? document.querySelector('#coupang-banner-landing .coupang-desc').textContent.trim() : '', href: document.querySelector('#coupang-cta-landing') ? document.querySelector('#coupang-cta-landing').getAttribute('href') : '', rel: document.querySelector('#coupang-cta-landing') ? document.querySelector('#coupang-cta-landing').getAttribute('rel') : '', disclosure: document.querySelector('#coupang-disclosure-landing') ? document.querySelector('#coupang-disclosure-landing').textContent.trim() : ''}; })(),
                         ogImageExists: null,
                     };
                 }"""
@@ -386,6 +414,36 @@ def main():
             check("landing.types5", "5가지 루트 카드 5개", seo["typeCards"] == 5, seo["typeCards"])
             check("landing.cta", "진단 시작 버튼 4개 이상(헤더/히어로/유형/하단)", seo["startButtons"] >= 4, seo["startButtons"])
             check("landing.initial_hidden", "첫 화면에서 퀴즈·결과 숨김", seo["quizHidden"] and seo["resultHidden"])
+
+            # 랜딩 쿠팡 파트너스: 중간 팁 카드(5가지 루트 아래 · 첫 로드부터 노출) + 랜딩 맨 아래 하단 배너
+            check("coupang.mid_active", "랜딩 첫 로드부터 중간 쿠팡 팁 카드 노출(5가지 루트 아래) · 카드 전체 링크(_blank/sponsored) · 조용한 11px 공식 고지",
+                  seo["midSlotState"] == "active" and seo["midSlotHidden"] is False and seo["midVisible"] is True
+                  and seo["midTag"] == "A"
+                  and seo["midKicker"] == "💡 집에서 작업할 때 같이 챙기기"
+                  and seo["midTitle"] == "하루 1시간 앉아서 작업한다면, 노트북 거치대 하나쯤"
+                  and seo["midDesc"] == "홈플래닛 와이드형 메탈 쿨링홀 노트북 거치대 — 높이와 각도를 조절할 수 있어 오래 앉아 작업할 때 한결 편해져요."
+                  and seo["midHref"] == "https://link.coupang.com/a/jB6ogNBekS"
+                  and seo["midTarget"] == "_blank" and "noopener" in (seo["midRel"] or "") and "sponsored" in (seo["midRel"] or "")
+                  and seo["midCta"] == "거치대 살펴보기 →"
+                  and seo["midPartner"] is True and seo["midBadgeCount"] == 0
+                  and seo["midFootFont"] == "11px"
+                  and seo["midDisclosure"] == "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+                  f"{seo['midTitle']} · {seo['midHref']} · {seo['midRel']}")
+            check("coupang.mid_position", "중간 쿠팡 팁 카드는 5가지 루트 섹션 아래·FAQ 위(첫 스크롤 경로)에 배치",
+                  seo["midRect"] and seo["typesBottom"] is not None and seo["faqTop"] is not None
+                  and seo["midRect"]["top"] >= seo["typesBottom"] - 1
+                  and seo["midRect"]["bottom"] <= seo["faqTop"] + 1,
+                  f"types bottom={seo['typesBottom']} / mid={seo['midRect']} / faq top={seo['faqTop']}")
+            lb = seo["landingBanner"]
+            check("coupang.landing_banner", "랜딩 맨 아래 하단 쿠팡 배너도 첫 로드부터 노출(같은 coupangBanner 설정 · 공식 고지 포함)",
+                  seo["landingBannerSlotState"] == "active" and lb is not None and lb["visible"] is True
+                  and lb["state"] == "active"
+                  and lb["title"] == "이 루트 시작할 때 많이 보는 AI 실전 입문서"
+                  and lb["desc"] == "「된다! 하루 만에 끝내는 챗GPT 활용법」 — 비전공자·초보자도 바로 따라 하는 실무 활용서"
+                  and lb["href"] == "https://link.coupang.com/a/jB6jzQKUcS"
+                  and lb["rel"] and "noopener" in lb["rel"] and "sponsored" in lb["rel"]
+                  and lb["disclosure"] == "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+                  f"{lb}")
 
             # 랜딩 데스크톱 레이아웃
             ov = overflow_info(page)
@@ -752,6 +810,18 @@ def main():
             check("layout.mobile390_landing", "모바일 390 랜딩 가로 스크롤 0", ovm["docScrollWidth"] <= 390 and ovm["bodyScrollWidth"] <= 390 and not ovm["offenders"] and ovm["innerWidth"] == 390, f"scrollWidth={ovm['docScrollWidth']}/{ovm['innerWidth']} offenders={ovm['offenders'][:2]}")
             cta_box = pm.evaluate("""() => { const b = document.querySelector('.hero-actions .btn-primary').getBoundingClientRect(); return {w: Math.round(b.width), h: Math.round(b.height), full: Math.round(b.width) >= 300}; }""")
             check("mobile.cta_fullwidth", "모바일 히어로 CTA가 화면 폭에 맞게 꽉 차게 표시", cta_box["full"] and cta_box["h"] >= 48, cta_box)
+            mob_mid = pm.evaluate("""() => {
+                const m = document.querySelector('#coupang-mid-card');
+                const b = document.querySelector('#coupang-banner-landing');
+                if (!m || !b) return null;
+                const mr = m.getBoundingClientRect(), br = b.getBoundingClientRect();
+                return {mw: Math.round(mr.width), mh: Math.round(mr.height), mVis: m.offsetParent !== null, href: m.getAttribute('href'),
+                        bw: Math.round(br.width), bh: Math.round(br.height), bVis: b.offsetParent !== null};
+            }""")
+            check("coupang.mobile_mid_landing", "모바일 390 랜딩에서도 중간 팁 카드·하단 배너가 첫 로드부터 노출(폭 390 이내)",
+                  bool(mob_mid) and mob_mid["mVis"] and mob_mid["bVis"] and mob_mid["mw"] <= 390 and mob_mid["bw"] <= 390
+                  and mob_mid["mh"] > 60 and mob_mid["bh"] > 60 and mob_mid["href"] == "https://link.coupang.com/a/jB6ogNBekS",
+                  mob_mid)
             pm.screenshot(path=os.path.join(PREVIEWS, "landing_mobile.png"))
 
             # 모바일로 전체 진단 플로우 (digital_stationery)

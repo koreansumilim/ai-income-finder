@@ -887,6 +887,73 @@
     '</aside>';
   }
 
+  /* 랜딩 하단 배너 — 결과 화면 배너와 같은 설정(coupangBanner)을 랜딩 페이지 맨 아래에도 노출 */
+  function renderCoupangLandingBanner() {
+    var slot = $('#coupang-banner-slot');
+    if (!slot) return;
+    var c = getCoupangState();
+    if (!c.active) {
+      slot.hidden = true;
+      slot.setAttribute('data-slot-state', 'off');
+      slot.innerHTML = '';
+      return;
+    }
+    slot.innerHTML =
+      '<aside class="coupang-banner" id="coupang-banner-landing" data-coupang-state="active" aria-label="쿠팡 파트너스 안내">' +
+        '<div class="coupang-main">' +
+          '<span class="coupang-badge">추천</span>' +
+          (c.title ? '<h3 class="coupang-title">' + escapeHtml(c.title) + '</h3>' : '') +
+          (c.description ? '<p class="coupang-desc">' + escapeHtml(c.description) + '</p>' : '') +
+        '</div>' +
+        '<a class="btn btn-primary coupang-cta" id="coupang-cta-landing" href="' + escapeHtml(c.url) + '" target="_blank" rel="noopener sponsored nofollow">' +
+          escapeHtml(c.ctaLabel) + ' <span class="btn-arrow" aria-hidden="true">↗</span>' +
+        '</a>' +
+        '<p class="coupang-disclosure" id="coupang-disclosure-landing">' + escapeHtml(c.disclosure) + '</p>' +
+      '</aside>';
+    slot.hidden = false;
+    slot.setAttribute('data-slot-state', 'active');
+  }
+
+  /* 쿠팡 파트너스 중간 추천 카드 — 랜딩 5가지 루트 아래 · 첫 로드부터 항상 노출
+     사이트 팔레트에 맞춘 네이티브 팁 카드: 카드 전체가 링크이고, 쿠팡 파트너스 고지는
+     카드 하단의 작은 회색 주석으로 조용히 표시한다. */
+  function getCoupangMidState() {
+    var c = CFG.coupangMidBanner || {};
+    var url = String(c.url || '').trim();
+    var active = !!c.enabled && /^https?:\/\//i.test(url);
+    return {
+      active: active,
+      kicker: String(c.kicker || '').trim(),
+      title: String(c.title || '').trim(),
+      description: String(c.description || '').trim(),
+      url: active ? url : '',
+      ctaLabel: String(c.ctaLabel || '').trim() || '자세히 보기',
+      disclosure: String(c.disclosure || '').trim() || COUPANG_DISCLOSURE
+    };
+  }
+
+  function renderCoupangMid() {
+    var slot = $('#coupang-mid-slot');
+    if (!slot) return;
+    var c = getCoupangMidState();
+    if (!c.active) {
+      slot.hidden = true;
+      slot.setAttribute('data-slot-state', 'off');
+      slot.innerHTML = '';
+      return;
+    }
+    slot.innerHTML =
+      '<a class="tip-pick" id="coupang-mid-card" href="' + escapeHtml(c.url) + '" target="_blank" rel="noopener sponsored">' +
+        (c.kicker ? '<span class="tip-pick-kicker">' + escapeHtml(c.kicker) + '</span>' : '') +
+        '<span class="tip-pick-title">' + escapeHtml(c.title) + '</span>' +
+        (c.description ? '<span class="tip-pick-desc">' + escapeHtml(c.description) + '</span>' : '') +
+        '<span class="tip-pick-more" id="coupang-mid-cta">' + escapeHtml(c.ctaLabel) + ' <span aria-hidden="true">→</span></span>' +
+        '<span class="tip-pick-foot"><span class="tip-pick-partner">쿠팡 파트너스</span><span id="coupang-mid-disclosure">' + escapeHtml(c.disclosure) + '</span></span>' +
+      '</a>';
+    slot.hidden = false;
+    slot.setAttribute('data-slot-state', 'active');
+  }
+
   function renderResult(typeId, answers) {
     var t = TYPES[typeId];
     state.currentType = typeId;
@@ -1128,6 +1195,8 @@
      ------------------------------------------------------------------------ */
   function init() {
     applyConfigToStatic();
+    renderCoupangMid();
+    renderCoupangLandingBanner();
     var shared = readSharedState();
     if (shared) {
       state.answers = shared.answers;

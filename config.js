@@ -20,11 +20,15 @@
    3) 배포 후 siteUrl에는 실제 주소(예: https://아이디.github.io/ai-income-finder/)
       를 넣어 주세요. 비워 두면 공유 링크는 현재 접속 주소를 그대로 사용합니다.
 
-   4) 쿠팡 파트너스 배너 (coupangBanner)
+   4) 쿠팡 파트너스 배너 — coupangMidBanner(중간 팁 카드) · coupangBanner(하단 배너)
       - enabled: false 로 두면 꺼집니다.
       - 쿠팡 파트너스 사이트 목록에 배포 주소(https://koreansumilim.github.io/ai-income-finder/)를
         등록한 뒤, url에 파트너스 링크(https://...)를 넣고 enabled: true 로 바꾸면
-        결과 화면 하단에 배너가 바로 표시됩니다. (현재 1팀 파트너스 추천 링크로 활성화됨)
+        랜딩 5가지 루트 아래에 중간 팁 카드(coupangMidBanner)와
+        결과 화면 하단·랜딩 맨 아래 배너(coupangBanner)가 바로 표시됩니다.
+        (둘 다 1팀 파트너스 추천 링크로 활성화됨)
+      - 중간 카드는 사이트 팔레트에 맞췄 네이티브 팁 카드(카드 전체가 링크)이고,
+        쿠팡 파트너스 고지 문구는 카드 하단의 작은 회색 주석으로 조용히 표시됩니다.
       - 배너가 표시될 때는 「이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른
         일정액의 수수료를 제공받습니다.」 필수 안내 문구가 항상 함께 렌더링됩니다.
       - enabled가 true여도 url이 비어 있거나 http(s) 주소가 아니면 배너를 표시하지 않습니다.
@@ -54,7 +58,18 @@ window.AI_INCOME_FINDER_CONFIG = {
   kitFallbackUrl: 'https://ctee.kr/place/kjibooks',
   kitFallbackLabel: 'KJI 출판 플레이스 둘러보기',
 
-  /* 쿠팡 파트너스 배너 (1팀 쿠팡 파트너스 사이트 등록 완료 · 추천 링크 연결로 활성화) */
+  /* 쿠팡 파트너스 중간 추천 카드 (랜딩 5가지 루트 아래 · 첫 로드부터 항상 노출 · 네이티브 팁 카드) */
+  coupangMidBanner: {
+    enabled: true,
+    kicker: '💡 집에서 작업할 때 같이 챙기기',
+    title: '하루 1시간 앉아서 작업한다면, 노트북 거치대 하나쯤',
+    description: '홈플래닛 와이드형 메탈 쿨링홀 노트북 거치대 — 높이와 각도를 조절할 수 있어 오래 앉아 작업할 때 한결 편해져요.',
+    ctaLabel: '거치대 살펴보기',
+    url: 'https://link.coupang.com/a/jB6ogNBekS',
+    disclosure: '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.'
+  },
+
+  /* 쿠팡 파트너스 하단 배너 (결과 화면 하단 + 랜딩 맨 아래 · 1팀 쿠팡 파트너스 사이트 등록 완료 · 추천 링크 연결로 활성화) */
   coupangBanner: {
     enabled: true,
     title: '이 루트 시작할 때 많이 보는 AI 실전 입문서',

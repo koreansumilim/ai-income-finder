@@ -1056,6 +1056,82 @@ img, svg { max-width: 100%; display: block; }
   line-height: 1.55;
 }
 
+/* 랜딩 하단 쿠팡 배너 슬롯 (랜딩 페이지 맨 아래 · 결과 화면 배너와 같은 설정) */
+.coupang-banner-slot {
+  width: min(1120px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 0 0 48px;
+}
+.coupang-banner-slot[hidden] { display: none; }
+.coupang-banner-slot .coupang-banner { margin-top: 0; }
+body:not([data-view="landing"]) .coupang-banner-slot { display: none; }
+
+/* 중간 쿠팡 추천 카드 — 사이트 톤의 '팁 카드' (5가지 루트 아래 · 첫 로드부터 항상 노출 · 카드 전체 클릭) */
+.coupang-mid-slot {
+  width: min(1120px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 0 0 22px;
+}
+.coupang-mid-slot[hidden] { display: none; }
+.tip-pick {
+  display: block;
+  padding: 18px 22px 15px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  background: linear-gradient(140deg, #FFFCF5 0%, var(--paper-2) 100%);
+  box-shadow: var(--shadow-sm);
+  color: var(--ink);
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color .16s ease, box-shadow .16s ease, transform .16s ease;
+}
+.tip-pick:hover {
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+.tip-pick:focus-visible { outline: 3px solid var(--sage); outline-offset: 2px; }
+.tip-pick-kicker {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--sage);
+}
+.tip-pick-title {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 17.5px;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.tip-pick-desc {
+  display: block;
+  margin-top: 4px;
+  font-size: 13.5px;
+  line-height: 1.62;
+  color: var(--ink-2);
+}
+.tip-pick-more {
+  display: inline-block;
+  margin-top: 7px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--accent-dark);
+}
+.tip-pick:hover .tip-pick-more,
+.tip-pick:focus-visible .tip-pick-more { text-decoration: underline; text-underline-offset: 3px; }
+.tip-pick-foot {
+  display: block;
+  margin-top: 9px;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--ink-3);
+}
+.tip-pick-partner { margin-right: 5px; font-weight: 600; }
+
 /* ==========================================================================
    FAQ
    ========================================================================== */
@@ -1164,7 +1240,7 @@ img, svg { max-width: 100%; display: block; }
 
 @media (max-width: 600px) {
   body { font-size: 15.5px; }
-  .container, .container-narrow, .result-shell, .header-inner { width: calc(100% - 32px); }
+  .container, .container-narrow, .result-shell, .header-inner, .coupang-mid-slot, .coupang-banner-slot { width: calc(100% - 32px); }
   .header-inner { gap: 10px; }
   .brand-sub { display: none; }
   .brand-name { font-size: 14.5px; }

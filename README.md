@@ -106,19 +106,37 @@ window.AI_INCOME_FINDER_CONFIG = {
     description: '「된다! 하루 만에 끝내는 챗GPT 활용법」 — 비전공자·초보자도 바로 따라 하는 실무 활용서',
     url: 'https://link.coupang.com/a/jB6jzQKUcS',
     ctaLabel: '쿠팡에서 보기'
+  },
+
+  wadizComingSoon: {           // 와디즈 #438300 오픈예정 알림신청 카드 — 키트 카드 아래 병행 노출
+    enabled: true,
+    projectId: '438300',
+    badge: '1월 7일 오픈예정 · 알림신청',
+    title: 'AI 부수입 실전 가이드북 — 5가지 중 1개, 오늘 바로 시작',
+    openLabel: '1월 7일(목) 오전 10시 오픈 예정',
+    rewards: [
+      { name: '얼리버드', price: '19,900원', original: '24,900원', note: '가이드북 PDF 34쪽' },
+      { name: '풀패키지', price: '29,900원', original: '34,900원', note: '가이드북 34쪽 + 정산 시트 + 보너스 프롬프트 20선' }
+    ],
+    ctaLabel: '알림신청 하러 가기',
+    url: 'https://www.wadiz.io/web/wcomingsoon/rwd/438300'
   }
 };
 ```
 
 동작 규칙:
 1. `kitLinks[유형ID]`에 `http(s)://` URL을 넣으면(`kitComingSoon: false`) 그 유형의 결과 화면 키트 카드가
-   **`실행 스타터 키트 구매하기 · 12,900원 ↗`** 활성 버튼(새 탭)으로 바뀝니다. → 크티·와디즈 상품 URL만 넣으면 끝.
+   **`지금 바로 받아보기 · 12,900원 ↗`** 활성 버튼(새 탭, 현재 크티 130780)으로 바뀝니다. → 크티·와디즈 상품 URL만 넣으면 끝.
 2. URL이 비어 있는 유형은 자동으로 **`준비 중`** 배지 + 비활성 버튼 + `kitFallbackUrl` 안내 링크
    (기본값: **KJI 출판 플레이스 `https://ctee.kr/place/kjibooks`**)가 표시됩니다.
 3. `kitComingSoon: true`로 바꾸면 URL이 이미 들어가 있어도 모든 유형을 한 번에 "준비 중"으로 둘 수 있습니다.
 4. 키트 가격·문구는 `kitPriceLabel` / `kitPriceNote`만 고치면 전체에 반영됩니다.
+5. `wadizComingSoon`은 `enabled: true` + `url`(http/https)일 때 키트 카드 바로 아래에
+   **「1월 7일 오픈예정 · 알림신청」** 카드(얼리버드 19,900원·풀패키지 29,900원·`알림신청 하러 가기` 새 탭)를
+   병행 노출합니다. `enabled: false` 또는 빈 `url`이면 카드가 표시되지 않습니다.
 
-> 현재 값: 5개 유형 모두 크티 상품(`https://ctee.kr/item/store/130780`, 12,900원)으로 연결되어 결과 화면 키트 카드가 **활성 구매 버튼**으로 표시됩니다.
+> 현재 값: 5개 유형 모두 크티 상품(`https://ctee.kr/item/store/130780`, 12,900원)으로 연결되어 결과 화면 키트 카드가 **지금 바로 받아보기 즉시 구매 버튼**으로 표시되고,
+> 그 아래에 와디즈 오픈예정 `#438300` **알림신청 카드**가 병행 노출됩니다.
 > `coupangBanner`도 `enabled: true`로 활성화되어 결과 화면 최하단에 쿠팡 파트너스 배너와 필수 대가성 문구가 함께 표시됩니다.
 > 실제 결제·환불은 연결한 마켓(크티·와디즈 등) 페이지에서 이뤄집니다.
 
@@ -127,6 +145,7 @@ window.AI_INCOME_FINDER_CONFIG = {
 - 배포 주소: **https://koreansumilim.github.io/ai-income-finder/** (저장소 `koreansumilim/ai-income-finder`, GitHub Pages `main` root)
 - `config.js`의 `siteUrl`과 `index.html`의 `canonical`·`og:url`은 `https://koreansumilim.github.io/ai-income-finder/`, `og:image`·`twitter:image`는 `https://koreansumilim.github.io/ai-income-finder/previews/og.png`로 설정되어 있습니다.
 - 쿠팡 파트너스 배너: 쿠팡 파트너스 사이트 목록에 배포 주소 등록·추천 링크 수신 후 `config.js`의 `coupangBanner.url`에 파트너스 링크를 넣고 `enabled: true`로 설정해 두었습니다(현재 적용: `https://link.coupang.com/a/jB6jzQKUcS`). 결과 화면 하단에 배너와 필수 안내 문구(「이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.」)가 함께 표시됩니다. `url`이 비어 있거나 `http(s)://`가 아니면 `enabled: true`여도 표시되지 않습니다.
+- 와디즈 오픈예정 `#438300` 병행 노출(2026-12-24 추가): 《AI 부수입 실전 가이드북 — 5가지 중 1개, 오늘 바로 시작》 알림신청 URL `https://www.wadiz.io/web/wcomingsoon/rwd/438300`(HTTP 200, 페이지 제목·`1월 7일 오전 10시`·얼리버드 19,900원/정가 24,900원·풀패키지 29,900원/정가 34,900원 확인). 키트 카드(크티 130780 즉시 구매) 아래에 「1월 7일 오픈예정 · 알림신청」 카드로 병행 노출되며 `target="_blank" rel="noopener noreferrer"`를 사용합니다.
 
 - `<title>` 47자(`직장인·N잡러·육아맘도 얼굴 없이 시작하는 AI 부업`), `meta description` 162자, `meta keywords`, Open Graph 5종, Twitter `summary_large_image`,
   JSON-LD `FAQPage` 8문항(화면 FAQ와 1:1 일치)이 들어가 있습니다.

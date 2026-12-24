@@ -78,6 +78,26 @@ window.AI_INCOME_FINDER_CONFIG = {
     ctaLabel: '쿠팡에서 보기'
   },
 
+  /* 와디즈 오픈예정 알림신청 카드 (#438300) — 결과 화면 키트 카드 아래 병행 노출
+     - 크티 130780(지금 바로 구매)과 역할이 겹치지 않게 「1월 7일 오픈예정 · 알림신청」 전용 카드로 표시됩니다.
+     - enabled: false 로 두면 꺼집니다. url이 비어 있거나 http(s) 주소가 아니면 표시하지 않습니다.
+     - 가격·일정은 와디즈 페이지 기준이며, 바뀌면 이 파일만 수정하면 됩니다. */
+  wadizComingSoon: {
+    enabled: true,
+    projectId: '438300',
+    badge: '1월 7일 오픈예정 · 알림신청',
+    title: 'AI 부수입 실전 가이드북 — 5가지 중 1개, 오늘 바로 시작',
+    description: '와디즈에서 1월 7일(목) 오전 10시에 오픈하는 34쪽 최종본 가이드북이에요. 지금 오픈 알림을 신청해 두면 오픈 시 가장 먼저 안내받을 수 있어요.',
+    openLabel: '1월 7일(목) 오전 10시 오픈 예정',
+    rewards: [
+      { name: '얼리버드', price: '19,900원', original: '24,900원', note: '가이드북 PDF 34쪽' },
+      { name: '풀패키지', price: '29,900원', original: '34,900원', note: '가이드북 34쪽 + 정산 시트 + 보너스 프롬프트 20선' }
+    ],
+    ctaLabel: '알림신청 하러 가기',
+    url: 'https://www.wadiz.io/web/wcomingsoon/rwd/438300',
+    small: '와디즈 오픈예정 페이지로 이동합니다. 알림신청·펀딩 일정·리워드 내용은 와디즈 페이지 기준이에요.'
+  },
+
   /* 배포 주소 (OG/공유 링크용) */
   siteUrl: 'https://koreansumilim.github.io/ai-income-finder/'
 };

@@ -819,7 +819,7 @@
 
   function renderKit(type, typeId) {
     var k = getKitState(typeId);
-    var kit = type.kit;
+    var kit = type.kit; // 크티 130780 · 지금 바로 받아보기
     var itemsHtml = kit.items.map(function (it) {
       return '<li><span class="kit-check" aria-hidden="true">✓</span><span>' + escapeHtml(it) + '</span></li>';
     }).join('');
@@ -830,7 +830,7 @@
         '<div class="kit-price"><span class="kit-price-main">' + escapeHtml(k.price) + '</span>' +
         (k.priceNote ? '<span class="kit-price-note">' + escapeHtml(k.priceNote) + '</span>' : '') + '</div>' +
         '<a class="btn kit-btn" data-kit-link href="' + escapeHtml(k.url) + '" target="_blank" rel="noopener">' +
-        '실행 스타터 키트 구매하기 · ' + escapeHtml(k.price) + ' ↗</a>' +
+        '지금 바로 받아보기 · ' + escapeHtml(k.price) + ' ↗</a>' +
         '<p class="kit-small">마켓 상품 페이지로 이동합니다. 결제·환불은 해당 마켓 규정을 따라요.</p>';
     } else {
       side =
@@ -844,12 +844,59 @@
 
     return '<section class="kit-card" id="kit-card" data-kit-state="' + (k.active ? 'active' : 'pending') + '" aria-labelledby="kit-title">' +
       '<div class="kit-main">' +
-        '<span class="kit-badge">유료 실행 키트 · 선택</span>' +
+        '<span class="kit-badge">지금 바로 받아보기 · 유료 실행 키트</span>' +
         '<h3 id="kit-title">' + escapeHtml(kit.name) + '</h3>' +
         '<p class="kit-desc">' + escapeHtml(kit.desc) + '</p>' +
         '<ul class="kit-items">' + itemsHtml + '</ul>' +
       '</div>' +
       '<div class="kit-buy">' + side + '</div>' +
+    '</section>';
+  }
+
+  /* 와디즈 오픈예정 알림신청 카드 (#438300) — config.js의 wadizComingSoon.enabled가 true이고
+     http(s) 링크가 있을 때만 키트 카드 아래에 병행 노출한다. (크티 130780 즉시 구매와 역할 구분) */
+  function getWadizState() {
+    var w = CFG.wadizComingSoon || {};
+    var url = String(w.url || '').trim();
+    var active = !!w.enabled && /^https?:\/\//i.test(url);
+    var rewards = Array.isArray(w.rewards) ? w.rewards.filter(function (r) { return r && (r.name || r.price); }) : [];
+    return {
+      active: active,
+      url: active ? url : '',
+      badge: String(w.badge || '').trim() || '1월 7일 오픈예정 · 알림신청',
+      title: String(w.title || '').trim(),
+      description: String(w.description || '').trim(),
+      openLabel: String(w.openLabel || '').trim(),
+      rewards: rewards,
+      ctaLabel: String(w.ctaLabel || '').trim() || '알림신청 하러 가기',
+      small: String(w.small || '').trim()
+    };
+  }
+
+  function renderWadizCard() {
+    var w = getWadizState();
+    if (!w.active) return '';
+    var rewardsHtml = w.rewards.map(function (r) {
+      return '<li class="wadiz-reward">' +
+        '<span class="wadiz-reward-head"><span class="wadiz-reward-name">' + escapeHtml(r.name || '') + '</span>' +
+        '<strong class="wadiz-reward-price">' + escapeHtml(r.price || '') + '</strong></span>' +
+        (r.original ? '<span class="wadiz-reward-original">정가 ' + escapeHtml(r.original) + '</span>' : '') +
+        (r.note ? '<span class="wadiz-reward-note">' + escapeHtml(r.note) + '</span>' : '') +
+      '</li>';
+    }).join('');
+    return '<section class="wadiz-card" id="wadiz-card" data-wadiz-state="active" data-wadiz-project="438300" aria-labelledby="wadiz-title">' +
+      '<div class="wadiz-main">' +
+        '<span class="wadiz-badge">' + escapeHtml(w.badge) + '</span>' +
+        '<h3 id="wadiz-title">' + escapeHtml(w.title) + '</h3>' +
+        (w.description ? '<p class="wadiz-desc">' + escapeHtml(w.description) + '</p>' : '') +
+        (rewardsHtml ? '<ul class="wadiz-rewards" aria-label="와디즈 리워드">' + rewardsHtml + '</ul>' : '') +
+      '</div>' +
+      '<div class="wadiz-buy">' +
+        (w.openLabel ? '<p class="wadiz-open" id="wadiz-open">' + escapeHtml(w.openLabel) + '</p>' : '') +
+        '<a class="btn wadiz-btn" id="wadiz-cta" data-wadiz-link href="' + escapeHtml(w.url) + '" target="_blank" rel="noopener noreferrer">' +
+          escapeHtml(w.ctaLabel) + ' <span class="btn-arrow" aria-hidden="true">↗</span></a>' +
+        (w.small ? '<p class="wadiz-small">' + escapeHtml(w.small) + '</p>' : '') +
+      '</div>' +
     '</section>';
   }
 
@@ -1030,6 +1077,8 @@
         '</section>' +
 
         renderKit(t, typeId) +
+
+        renderWadizCard() +
 
         '<section class="share-row" aria-labelledby="share-title">' +
           '<div class="share-text"><h3 id="share-title">진단 결과 공유하기</h3><p>이 결과 링크를 친구에게 보내거나, 답을 바꿔 다시 진단해 볼 수 있어요.</p></div>' +

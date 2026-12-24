@@ -224,6 +224,27 @@ def inspect_result(page):
                     isLast: !!(shell.lastElementChild && shell.lastElementChild.id === 'coupang-banner'),
                     height: Math.round(q('#coupang-banner').getBoundingClientRect().height),
                 } : null,
+                wadiz: q('#wadiz-card') ? {
+                    state: q('#wadiz-card').getAttribute('data-wadiz-state'),
+                    project: q('#wadiz-card').getAttribute('data-wadiz-project'),
+                    badge: q('.wadiz-badge') ? q('.wadiz-badge').textContent.trim() : '',
+                    title: q('#wadiz-title') ? q('#wadiz-title').textContent.trim() : '',
+                    desc: q('.wadiz-desc') ? q('.wadiz-desc').textContent.trim() : '',
+                    open: q('#wadiz-open') ? q('#wadiz-open').textContent.trim() : '',
+                    rewardCount: qa('.wadiz-reward').length,
+                    prices: qa('.wadiz-reward-price').map(x => x.textContent.trim()),
+                    originals: qa('.wadiz-reward-original').map(x => x.textContent.trim()),
+                    names: qa('.wadiz-reward-name').map(x => x.textContent.trim()),
+                    ctaHref: q('#wadiz-cta') ? q('#wadiz-cta').getAttribute('href') : '',
+                    ctaText: q('#wadiz-cta') ? q('#wadiz-cta').textContent.trim() : '',
+                    ctaTarget: q('#wadiz-cta') ? q('#wadiz-cta').getAttribute('target') : '',
+                    ctaRel: q('#wadiz-cta') ? q('#wadiz-cta').getAttribute('rel') : '',
+                    height: Math.round(q('#wadiz-card').getBoundingClientRect().height),
+                    width: Math.round(q('#wadiz-card').getBoundingClientRect().width),
+                    afterKit: !!(q('#kit-card') && q('#kit-card').nextElementSibling && q('#kit-card').nextElementSibling.id === 'wadiz-card'),
+                    beforeShare: !!(q('#wadiz-card').nextElementSibling && q('#wadiz-card').nextElementSibling.classList.contains('share-row')),
+                    beforeCoupang: !!(q('#wadiz-card').nextElementSibling && q('#wadiz-card').nextElementSibling.id === 'coupang-banner'),
+                } : null,
             };
         }"""
     )
@@ -314,6 +335,15 @@ def main():
               and all(v == "https://ctee.kr/item/store/130780" for v in kitlinks_map.values()),
               kitlinks_map)
         check("config.kitComingSoon_false", "config.js kitComingSoon:false (키트 구매 버튼 활성 상태)", re.search(r"kitComingSoon:\s*false", config_js) is not None, "")
+        m_wadiz = re.search(r"wadizComingSoon:\s*\{(.*?)\n  \}", config_js, re.S)
+        wadiz_block = m_wadiz.group(1) if m_wadiz else ""
+        WADIZ_URL = "https://www.wadiz.io/web/wcomingsoon/rwd/438300"
+        check("config.wadiz_live", "config.js wadizComingSoon 활성(enabled:true · 와디즈 #438300 오픈예정 알림신청 URL) + badge·title·description·openLabel·rewards·ctaLabel 필드",
+              bool(m_wadiz) and re.search(r"enabled:\s*true", wadiz_block) is not None
+              and "url: '%s'" % WADIZ_URL in wadiz_block
+              and all(k in wadiz_block for k in ["badge:", "title:", "description:", "openLabel:", "rewards:", "ctaLabel:"])
+              and "19,900원" in wadiz_block and "29,900원" in wadiz_block,
+              wadiz_block.strip().replace("\n", " ")[:160])
 
         with sync_playwright() as p:
             browser = p.chromium.launch(args=["--no-sandbox"])
@@ -765,6 +795,77 @@ def main():
             pc3.close()
             ctx_c.close()
 
+            # D-2c. wadizComingSoon 카드 (#438300) — 기본 config.js에서 키트 카드 아래 병행 노출
+            ctx_w = browser.new_context(viewport={"width": 1280, "height": 860}, device_scale_factor=1)
+            ctx_w.add_init_script(NO_SMOOTH_SCROLL)
+            pw0 = ctx_w.new_page()
+            tracker.attach(pw0, "wadiz-default")
+            pw0.goto(result_url, wait_until="networkidle")
+            w0 = inspect_result(pw0)
+            wd0 = w0["wadiz"]
+            check("wadiz.live_active", "실제 config.js: 결과 화면 키트 카드 바로 아래에 와디즈 #438300 알림신청 카드 병행 노출(뱃지·제목·오픈일·리워드 2종·알림신청 CTA)",
+                  bool(wd0) and wd0["state"] == "active" and wd0["project"] == "438300"
+                  and "1월 7일" in wd0["badge"] and "알림신청" in wd0["badge"]
+                  and wd0["title"] == "AI 부수입 실전 가이드북 — 5가지 중 1개, 오늘 바로 시작"
+                  and "1월 7일" in wd0["open"] and "오전 10시" in wd0["open"]
+                  and wd0["rewardCount"] == 2 and wd0["names"] == ["얼리버드", "풀패키지"]
+                  and wd0["prices"] == ["19,900원", "29,900원"]
+                  and wd0["originals"] == ["정가 24,900원", "정가 34,900원"]
+                  and wd0["ctaHref"] == WADIZ_URL and wd0["ctaTarget"] == "_blank"
+                  and "noopener" in (wd0["ctaRel"] or "") and "noreferrer" in (wd0["ctaRel"] or "")
+                  and "알림신청 하러 가기" in wd0["ctaText"] and wd0["height"] > 120,
+                  f"{wd0}")
+            check("wadiz.placement", "와디즈 카드는 키트(크티 130780) 카드 바로 아래·공유 섹션 앞에 배치, 쿠팡 배너는 여전히 결과 맨 아래",
+                  bool(wd0) and wd0["afterKit"] and wd0["beforeShare"]
+                  and w0["coupang"] and w0["coupang"]["state"] == "active" and w0["coupang"]["isLast"]
+                  and w0["kitState"] == "active" and w0["kitActiveHref"] == "https://ctee.kr/item/store/130780"
+                  and w0["kitDisabledBtn"] is False and w0["kitPriceText"] == "12,900원",
+                  f"afterKit={wd0 and wd0['afterKit']} beforeShare={wd0 and wd0['beforeShare']} kit={w0['kitState']} coupangLast={w0['coupang'] and w0['coupang']['isLast']}")
+            check("kit.cta_now", "크티 130780 버튼은 '지금 바로 받아보기' 즉시 구매 문구로 유지",
+                  pw0.inner_text("[data-kit-link]").strip() == "지금 바로 받아보기 · 12,900원 ↗",
+                  pw0.inner_text("[data-kit-link]").strip())
+            ow = overflow_info(pw0)
+            check("wadiz.desktop_no_overflow", "와디즈 카드 표시 상태 데스크톱 1280 가로 스크롤 0", ow["docScrollWidth"] <= 1280 and not ow["offenders"], f"scrollWidth={ow['docScrollWidth']}")
+            pw0.evaluate("const el = document.querySelector('#wadiz-card'); window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 110);")
+            pw0.wait_for_timeout(200)
+            pw0.screenshot(path=os.path.join(PREVIEWS, "wadiz_card.png"))
+            pw0.close()
+
+            def wadiz_variant(enabled, url):
+                block = "wadizComingSoon: {\n    enabled: %s,\n    badge: '1월 7일 오픈예정 · 알림신청',\n    title: '와디즈 테스트',\n    description: '테스트 설명',\n    openLabel: '1월 7일(목) 오전 10시 오픈 예정',\n    rewards: [{ name: '얼리버드', price: '19,900원', original: '24,900원', note: '테스트' }],\n    ctaLabel: '알림신청 하러 가기',\n    url: '%s'\n  }" % ("true" if enabled else "false", url)
+                return re.sub(r"wadizComingSoon:\s*\{.*?\n  \}", block, original_config, flags=re.S)
+
+            # enabled=false → 카드 없음
+            pw1 = ctx_w.new_page()
+            tracker.attach(pw1, "wadiz-off")
+            pw1.route("**/config.js", lambda route: route.fulfill(status=200, content_type="application/javascript; charset=utf-8", body=wadiz_variant(False, WADIZ_URL)))
+            pw1.goto(result_url, wait_until="networkidle")
+            w1 = inspect_result(pw1)["wadiz"]
+            check("wadiz.disabled", "wadizComingSoon.enabled:false이면 카드 없음", w1 is None, w1)
+            pw1.close()
+
+            # enabled=true + url 빈값 → 카드 없음
+            pw2 = ctx_w.new_page()
+            tracker.attach(pw2, "wadiz-empty-url")
+            pw2.route("**/config.js", lambda route: route.fulfill(status=200, content_type="application/javascript; charset=utf-8", body=wadiz_variant(True, "")))
+            pw2.goto(result_url, wait_until="networkidle")
+            w2 = inspect_result(pw2)["wadiz"]
+            check("wadiz.empty_url_hidden", "enabled:true지만 url이 비어 있으면 카드 없음", w2 is None, w2)
+            pw2.close()
+
+            # enabled=true + https url → 해당 url로 렌더링
+            pw3 = ctx_w.new_page()
+            tracker.attach(pw3, "wadiz-active")
+            pw3.route("**/config.js", lambda route: route.fulfill(status=200, content_type="application/javascript; charset=utf-8", body=wadiz_variant(True, "https://www.wadiz.io/web/wcomingsoon/rwd/999999")))
+            pw3.goto(result_url, wait_until="networkidle")
+            w3 = inspect_result(pw3)["wadiz"]
+            check("wadiz.active_render", "wadizComingSoon.enabled:true + https url → 테스트 제목·리워드·URL로 카드 렌더링",
+                  bool(w3) and w3["state"] == "active" and w3["title"] == "와디즈 테스트" and w3["rewardCount"] == 1
+                  and w3["ctaHref"] == "https://www.wadiz.io/web/wcomingsoon/rwd/999999" and w3["ctaTarget"] == "_blank"
+                  and "noopener" in w3["ctaRel"] and "noreferrer" in w3["ctaRel"], w3)
+            pw3.close()
+            ctx_w.close()
+
             # D-3: 실제 config.js → 5개 유형 모두 크티 키트 구매 버튼 활성 + 12,900원
             default_kit_states = {}
             for type_id, answers in ARCHETYPES.items():
@@ -868,6 +969,22 @@ def main():
             pm.evaluate("const el = document.querySelector('#kit-card'); window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 110);")
             pm.wait_for_timeout(200)
             pm.screenshot(path=os.path.join(PREVIEWS, "kit_mobile.png"))
+
+            # 모바일에서 와디즈 알림신청 카드도 390px 안에 맞게 표시되는지
+            m_wadiz = pm.evaluate("""() => {
+                const w = document.querySelector('#wadiz-card');
+                if (!w) return null;
+                const r = w.getBoundingClientRect();
+                const cta = document.querySelector('#wadiz-cta').getBoundingClientRect();
+                const wide = Array.from(w.querySelectorAll('*')).filter(el => { const b = el.getBoundingClientRect(); return b.width > 0 && (b.right > 390.5 || b.left < -0.5); }).map(el => el.tagName + '.' + String(el.className).slice(0, 30));
+                return {left: Math.round(r.left), right: Math.round(r.right), w: Math.round(r.width), h: Math.round(r.height), ctaH: Math.round(cta.height), wide: wide.slice(0, 5)};
+            }""")
+            check("wadiz.mobile390", "모바일 390에서 와디즈 카드가 화면 안에 들어옴 · 알림신청 버튼 터치 높이 48px 이상",
+                  bool(m_wadiz) and m_wadiz["left"] >= 0 and m_wadiz["right"] <= 390 and m_wadiz["w"] <= 390 and m_wadiz["h"] > 120 and m_wadiz["ctaH"] >= 48 and m_wadiz["wide"] == [],
+                  m_wadiz)
+            pm.evaluate("const el = document.querySelector('#wadiz-card'); window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 100);")
+            pm.wait_for_timeout(200)
+            pm.screenshot(path=os.path.join(PREVIEWS, "wadiz_card_mobile.png"))
 
             # 모바일에서 '다시 테스트하기'
             pm.evaluate("document.querySelector('#retake-btn').scrollIntoView({block:'center'});")
